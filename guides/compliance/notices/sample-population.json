@@ -1,0 +1,90 @@
+{
+  "asOf": "2026-09-15",
+  "annual": {
+    "chipDate": "2026-09-30",
+    "chipSourcesVerifiedOn": "2026-09-15",
+    "medicareYear": 2026,
+    "whcraDate": "2026-09-30"
+  },
+  "plan": {
+    "id": "example-group-health",
+    "sponsorName": "Example Employer",
+    "medicalCareStates": ["CA", "NY", "OH"],
+    "whcraApplies": true,
+    "hipaaSpecialEnrollmentApplies": true,
+    "specialEnrollmentDays": 30,
+    "medicaidChipEnrollmentDays": 60,
+    "whcraCostSharing": "a $500 annual deductible and 20% coinsurance for in-network medical and surgical services",
+    "contact": {
+      "name": "Benefits Office",
+      "phone": "212-555-0100",
+      "address": "100 Example Avenue, New York, NY 10001"
+    },
+    "drugOptions": [
+      {
+        "id": "standard-2026",
+        "name": "Example Employer Standard Plan",
+        "status": "creditable",
+        "enrollmentImpact": "If you enroll in a Medicare drug plan, you may keep your current employer coverage. Contact the Benefits Office to understand how the plans coordinate payment.",
+        "reinstatement": "If you drop employer coverage, you and your eligible dependents may re-enroll at the next open enrollment or when you have a special enrollment right."
+      },
+      {
+        "id": "basic-2026",
+        "name": "Example Employer Basic Plan",
+        "status": "non-creditable",
+        "effectiveOn": "2026-10-01",
+        "enrollmentImpact": "If you enroll in a Medicare drug plan, you may keep your current employer coverage. Contact the Benefits Office to understand how the plans coordinate payment.",
+        "reinstatement": "If you drop employer coverage, you and your eligible dependents may re-enroll at the next open enrollment or when you have a special enrollment right."
+      }
+    ]
+  },
+  "people": [
+    {
+      "id": "employee-waived",
+      "role": "employee",
+      "age": 42,
+      "zip": "10001",
+      "participant": false,
+      "drugOptionIds": [],
+      "events": [{"type": "first-enrollment-offer", "date": "2026-09-16"}]
+    },
+    {
+      "id": "medicare-dependent",
+      "role": "dependent",
+      "age": 57,
+      "zip": "90012",
+      "participant": false,
+      "partDEligible": true,
+      "drugOptionIds": ["standard-2026"]
+    },
+    {
+      "id": "medicare-retiree",
+      "role": "retiree",
+      "age": 69,
+      "zip": "10001-1234",
+      "participant": true,
+      "partDEligible": true,
+      "drugOptionIds": ["basic-2026"],
+      "events": [{"type": "drug-status-change", "date": "2026-10-01", "previousCoverageCreditable": true}]
+    },
+    {
+      "id": "electing-employee",
+      "role": "employee",
+      "age": 32,
+      "zip": "43215",
+      "state": "OH",
+      "participant": true,
+      "partDEligible": false,
+      "drugOptionIds": ["standard-2026"],
+      "events": [{"type": "health-enrollment", "date": "2026-10-01"}]
+    },
+    {
+      "id": "verify-residence",
+      "role": "employee",
+      "age": 67,
+      "zip": "30165",
+      "participant": false,
+      "drugOptionIds": ["standard-2026"]
+    }
+  ]
+}

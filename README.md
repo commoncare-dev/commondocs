@@ -223,6 +223,8 @@ Documents use stable identifiers, consistent metadata, explicit relationships, a
 
 The Markdown files in this repository are the canonical source. Websites, indexes, AI retrieval artifacts, and other formats should be generated from them.
 
+The [group health plan notices guide](guides/compliance/notices/human-readable.md) includes a roster-based notice generator and reusable agency model notices. The [compliance testing guide](guides/compliance/tests/human-readable.md) includes a census-based checker for cafeteria plans and other recurring plan tests.
+
 ## 🙌 Contributing
 
 CommonCare welcomes contributions from people with practical expertise in group health plans, healthcare, law, finance, administration, data, and technology.

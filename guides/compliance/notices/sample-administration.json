@@ -1,0 +1,86 @@
+{
+  "asOf": "2026-09-15",
+  "documentDate": "2026-09-15",
+  "businessClosedDates": ["2026-09-21"],
+  "plan": {
+    "id": "example-administration",
+    "sponsorName": "Example Employer",
+    "marketplaceNoticeApplies": true,
+    "marketplace": {
+      "offersHealthPlan": true,
+      "ein": "00-0000000",
+      "address": "100 Example Avenue, New York, NY 10001",
+      "phone": "212-555-0100",
+      "contactName": "Benefits Office",
+      "contactPhone": "212-555-0100",
+      "contactEmail": "benefits@example.org",
+      "employeeEligibility": "The plan is offered to employees who regularly work 30 or more hours per week.",
+      "dependentEligibility": "The plan offers coverage to eligible spouses and children.",
+      "minimumValueAndAffordability": "The plan meets minimum value. Ask the Benefits Office for your employee premium to evaluate affordability."
+    },
+    "cobraApplies": true,
+    "cobraEmployerIsAdministrator": true,
+    "cobraStartsAtCoverageLoss": true,
+    "cobra": {
+      "planName": "Example Employer Group Health Plan",
+      "administratorName": "Benefits Office",
+      "administratorAddress": "100 Example Avenue, New York, NY 10001",
+      "administratorPhone": "212-555-0100",
+      "generalCoverageTerms": "Continuation coverage generally provides the benefits available to similarly situated participants. The usual premium is 102 percent of the applicable cost. Refer to the Summary Plan Description for disability extension premiums, payment deadlines, and grace periods.",
+      "noticeProcedures": "Send written notice to the Benefits Office at the address below. Include the participant's name, the affected family members, the event date, and supporting records. See the COBRA section of the Summary Plan Description for the applicable 60-day notice periods and the deadline for reporting the end of a disability."
+    },
+    "sbcApplies": true,
+    "benefitOptions": [
+      {
+        "id": "medical-2027",
+        "sbcRef": "example-document-store:medical-2027-approved-sbc"
+      },
+      { "id": "medical-2026" }
+    ]
+  },
+  "people": [
+    {
+      "id": "new-hire",
+      "role": "employee",
+      "events": [
+        { "type": "hire", "date": "2026-09-15" },
+        { "type": "cobra-coverage-start", "date": "2026-10-01" },
+        { "type": "sbc-application", "date": "2026-09-15", "benefitOptionIds": ["medical-2026"] }
+      ]
+    },
+    {
+      "id": "former-employee",
+      "name": "Jordan Example",
+      "role": "cobra",
+      "events": [
+        {
+          "id": "termination-election",
+          "type": "cobra-election",
+          "date": "2026-09-15",
+          "qualifyingEventOn": "2026-09-10",
+          "coverageLossOn": "2026-09-30",
+          "employerReported": true,
+          "details": {
+            "qualifyingEvent": "Employment ended",
+            "electBy": "2026-11-30",
+            "electionProcedures": "Return the completed election form or a written waiver to the Benefits Office. To revoke a waiver, send your election to the same office before the election deadline.",
+            "coverageTerms": "If elected, coverage under the medical option you previously had begins September 30, 2026.",
+            "durationAndEarlyTermination": "Coverage may continue for up to 18 months. It may end earlier for failure to pay premiums, termination of all employer group health plans, or other reasons identified in the Summary Plan Description.",
+            "extensionAndNoticeProcedures": "An eligible disability determination may extend coverage to 29 months. A second qualifying event may extend eligible family coverage to 36 months. Send notices to the Benefits Office. See the Summary Plan Description for notification deadlines, consequences of late notice, and the duty to report the end of disability.",
+            "premiumAndPaymentAddress": "$600 per month for individual coverage. Send payment to the Benefits Office at the administrator address above.",
+            "paymentTerms": "Your first payment is due within 45 days after election. Later payments are due on the first of each month with a 30-day grace period. Missing payment may cause loss of coverage.",
+            "electionForm": "I elect individual COBRA continuation coverage under the Example Employer Group Health Plan. Print name, sign, date, and return to the Benefits Office."
+          }
+        }
+      ]
+    },
+    {
+      "id": "renewing-employee",
+      "role": "employee",
+      "events": [
+        { "type": "sbc-renewal-automatic", "date": "2027-01-01", "benefitOptionIds": ["medical-2027"] },
+        { "type": "sbc-request", "date": "2026-09-15", "benefitOptionIds": ["medical-2027"] }
+      ]
+    }
+  ]
+}

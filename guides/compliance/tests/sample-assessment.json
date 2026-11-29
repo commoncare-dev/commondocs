@@ -1,0 +1,177 @@
+{
+  "planId": "example-employer",
+  "planYearStart": "2026-01-01",
+  "planYearEnd": "2026-12-31",
+  "asOf": "2026-11-29",
+  "mode": "projection",
+  "cafeteria": [
+    {
+      "id": "cafeteria-plan",
+      "evidenceRef": "example-cafeteria-workpapers",
+      "utilizationBasis": "qualified-benefits",
+      "eligibilityTermsNondiscriminatory": true,
+      "availabilityAndOperationNondiscriminatory": true,
+      "census": [
+        {
+          "id": "employee-1",
+          "includeInEligibility": true,
+          "highlyCompensatedIndividual": true,
+          "benefiting": true,
+          "includeInUtilization": true,
+          "highlyCompensatedParticipant": true,
+          "compensationCents": 12000000,
+          "qualifiedBenefitsElectedCents": 720000,
+          "includeInConcentration": true,
+          "keyEmployee": true,
+          "statutoryNontaxableBenefitsCents": 320000
+        },
+        {
+          "id": "employee-2",
+          "includeInEligibility": true,
+          "highlyCompensatedIndividual": false,
+          "benefiting": true,
+          "includeInUtilization": true,
+          "highlyCompensatedParticipant": false,
+          "compensationCents": 6000000,
+          "qualifiedBenefitsElectedCents": 240000,
+          "includeInConcentration": true,
+          "keyEmployee": false,
+          "statutoryNontaxableBenefitsCents": 240000
+        },
+        {
+          "id": "employee-3",
+          "includeInEligibility": true,
+          "highlyCompensatedIndividual": false,
+          "benefiting": true,
+          "includeInUtilization": true,
+          "highlyCompensatedParticipant": false,
+          "compensationCents": 6000000,
+          "qualifiedBenefitsElectedCents": 240000,
+          "includeInConcentration": true,
+          "keyEmployee": false,
+          "statutoryNontaxableBenefitsCents": 240000
+        },
+        {
+          "id": "employee-4",
+          "includeInEligibility": true,
+          "highlyCompensatedIndividual": false,
+          "benefiting": true,
+          "includeInUtilization": true,
+          "highlyCompensatedParticipant": false,
+          "compensationCents": 6000000,
+          "qualifiedBenefitsElectedCents": 240000,
+          "includeInConcentration": true,
+          "keyEmployee": false,
+          "statutoryNontaxableBenefitsCents": 240000
+        },
+        {
+          "id": "employee-5",
+          "includeInEligibility": true,
+          "highlyCompensatedIndividual": false,
+          "benefiting": true,
+          "includeInUtilization": true,
+          "highlyCompensatedParticipant": false,
+          "compensationCents": 6000000,
+          "qualifiedBenefitsElectedCents": 240000,
+          "includeInConcentration": true,
+          "keyEmployee": false,
+          "statutoryNontaxableBenefitsCents": 240000
+        }
+      ]
+    }
+  ],
+  "selfInsuredMedical": [
+    {
+      "id": "health-fsa",
+      "evidenceRef": "example-fsa-workpapers",
+      "benefitsNondiscriminatory": true,
+      "census": [
+        {
+          "id": "employee-1",
+          "includeInEligibility": true,
+          "eligible": true,
+          "benefiting": true
+        },
+        {
+          "id": "employee-2",
+          "includeInEligibility": true,
+          "eligible": true,
+          "benefiting": true
+        },
+        {
+          "id": "employee-3",
+          "includeInEligibility": true,
+          "eligible": true,
+          "benefiting": true
+        },
+        {
+          "id": "employee-4",
+          "includeInEligibility": true,
+          "eligible": true,
+          "benefiting": true
+        },
+        {
+          "id": "employee-5",
+          "includeInEligibility": true,
+          "eligible": true,
+          "benefiting": false
+        }
+      ]
+    }
+  ],
+  "dependentCare": [
+    {
+      "id": "dependent-care",
+      "evidenceRef": "example-dcap-workpapers",
+      "averageMethod": "proposed-2026",
+      "eligibilityNondiscriminatory": true,
+      "benefitTermsNondiscriminatory": true,
+      "census": [
+        {
+          "id": "employee-1",
+          "principalOwnerGroup": true,
+          "includeInAverage": true,
+          "highlyCompensatedEmployee": true,
+          "assistanceCents": 400000
+        },
+        {
+          "id": "employee-2",
+          "principalOwnerGroup": false,
+          "includeInAverage": true,
+          "highlyCompensatedEmployee": false,
+          "assistanceCents": 240000
+        },
+        {
+          "id": "employee-3",
+          "principalOwnerGroup": false,
+          "includeInAverage": true,
+          "highlyCompensatedEmployee": false,
+          "assistanceCents": 240000
+        },
+        {
+          "id": "employee-4",
+          "principalOwnerGroup": false,
+          "includeInAverage": true,
+          "highlyCompensatedEmployee": false,
+          "assistanceCents": 0
+        },
+        {
+          "id": "employee-5",
+          "principalOwnerGroup": false,
+          "includeInAverage": true,
+          "highlyCompensatedEmployee": false,
+          "assistanceCents": 0
+        }
+      ]
+    }
+  ],
+  "acaOffer": [
+    {
+      "id": "example-ale-member",
+      "month": "2026-11",
+      "evidenceRef": "example-ale-offer-reconciliation",
+      "fullTimeEmployees": 80,
+      "qualifyingOffers": 75
+    }
+  ]
+}
