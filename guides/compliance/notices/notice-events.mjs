@@ -6,8 +6,19 @@ export function shiftDate(value, days) {
   return new Date(+new Date(`${value}T00:00:00Z`) + days * calendarDay).toISOString().slice(0, 10);
 }
 
+export function addBusinessDays(start, days, closedDates, workingWeekdays = [1, 2, 3, 4, 5]) {
+  let result = start;
+  for (let count = 0; count < days;) {
+    result = shiftDate(result, 1);
+    const weekDay = new Date(`${result}T00:00:00Z`).getUTCDay();
+    if (workingWeekdays.includes(weekDay) && !closedDates.has(result)) count++;
+  }
+  return result;
+}
+
 export const operationalEvents = {
   hire: [],
+  "employment-termination": ["employmentState", "benefitCancellations", "workingWeekdays"],
   "cobra-coverage-start": ["electionDueOn"],
   "cobra-election": ["qualifyingEventOn", "coverageLossOn", "employerReported"],
   "cobra-unavailability": ["qualifyingEventOn", "coverageLossOn", "employerReported"],
@@ -21,6 +32,26 @@ export const operationalEvents = {
   "sbc-material-change": [],
 };
 
+function employmentTermination(event, person, closedDates, record) {
+  if ((event.employmentState && event.employmentState !== "NY") || (person.role && person.role !== "employee")) return;
+  const id = "ny-employment-termination";
+  const context = {
+    jurisdiction: event.employmentState, responsibleParty: "employer",
+    citation: "N.Y. Labor Law § 195(6)", source: "https://www.nysenate.gov/legislation/laws/LAB/195",
+  };
+  const dueOn = event.employmentState === "NY" && closedDates
+    ? addBusinessDays(event.date, 5, closedDates, event.workingWeekdays) : null;
+  const missing = [
+    !event.employmentState && "the employment jurisdiction",
+    !person.role && "the employee’s role",
+    !closedDates && "the applicable working-day calendar",
+    !event.benefitCancellations && "the benefits ending and their exact cancellation dates",
+  ].filter(Boolean);
+  record(event, missing.length ? "review" : "required", id, dueOn, "working-day-deadline",
+    missing.length ? `Confirm ${missing.join(", ")}.`
+      : "Give the terminated employee the exact employment termination and benefit cancellation dates in writing.", context);
+}
+
 function cobraElectionDeadline(event, plan) {
   if (event.employerReported === false || plan.cobraEmployerIsAdministrator === false) return shiftDate(event.date, 14);
   if (event.employerReported === undefined) return null;
@@ -32,13 +63,7 @@ function cobraElectionDeadline(event, plan) {
 function sbcDeadline(event, closedDates) {
   function sevenBusinessDays(start) {
     if (!closedDates) return [null, "business-day-deadline"];
-    let result = start;
-    for (let count = 0; count < 7;) {
-      result = shiftDate(result, 1);
-      const weekDay = new Date(`${result}T00:00:00Z`).getUTCDay();
-      if (weekDay !== 0 && weekDay !== 6 && !closedDates.has(result)) count++;
-    }
-    return [result, "as-soon-as-practicable-with-deadline"];
+    return [addBusinessDays(start, 7, closedDates), "as-soon-as-practicable-with-deadline"];
   }
   switch (event.type) {
     case "sbc-renewal-automatic": {
@@ -62,7 +87,9 @@ export function evaluateOperationalEvents(input, person, record) {
   for (const event of events) {
     const { type, date } = event;
     if (!Object.hasOwn(operationalEvents, type)) continue;
-    if (type === "hire") {
+    if (type === "employment-termination") {
+      employmentTermination(event, person, closedDates, record);
+    } else if (type === "hire") {
       if (plan.marketplaceNoticeApplies === false || (person.role && person.role !== "employee")) continue;
       const confirmed = plan.marketplaceNoticeApplies === true && person.role === "employee" &&
         typeof plan.marketplace?.offersHealthPlan === "boolean";

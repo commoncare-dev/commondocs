@@ -166,12 +166,16 @@ function expandIfBlocks(template, values) {
  * @param {object} [values]
  * @returns {{ content: string, expressions: string[] }}
  */
-function processTokens(content, values) {
+function processTokens(content, values, validateValue) {
 	const expressions = [];
 	const processed = content.replace(new RegExp(TOKEN_SOURCE, "g"), (token, tokenPath, formatter) => {
 		expressions.push(formatter ? `${tokenPath}|${formatter}` : tokenPath);
 		if (values === undefined) return token;
-		try { return renderValue(resolveValue(values, tokenPath), formatter); }
+		try {
+			const value = resolveValue(values, tokenPath);
+			validateValue?.(value, tokenPath);
+			return renderValue(value, formatter);
+		}
         catch(error) { if(formatter === 'optional' && error.message?.startsWith('Missing interpolation value: '))return ''; throw error; }
 	});
 	return { content: processed, expressions };
@@ -185,7 +189,7 @@ function processTokens(content, values) {
  * @param {object} values
  * @returns {string}
  */
-function expandEachBlocks(template, values) {
+function expandEachBlocks(template, values, validateValue) {
 	const expanded = template.replace(
 		EACH_PATTERN,
 		(_whole, collectionPath, alias, block) => {
@@ -198,7 +202,7 @@ function expandEachBlocks(template, values) {
 			return collection
 				.map((item) => {
 					const scope = { ...values, [alias]: item };
-					return processTokens(rowTemplate, scope).content;
+					return processTokens(rowTemplate, scope, validateValue).content;
 				})
 				.join("\n");
 		},
@@ -268,13 +272,14 @@ export async function generateInterpolatedFile(args) {
  *
  * @param {string} template
  * @param {object} values
+ * @param {{ validateValue?: (value: InterpolationScalar, tokenPath: string) => void }} [options]
  * @returns {{ content: string, replacedTokens: string[] }}
  */
-export function renderInterpolatedTemplate(template, values) {
+export function renderInterpolatedTemplate(template, values, { validateValue } = {}) {
 	const templateTokens = processTokens(template).expressions;
 	const conditionalTemplate = expandIfBlocks(template, values);
-	const expandedTemplate = expandEachBlocks(conditionalTemplate, values);
-	const generated = processTokens(expandedTemplate, values).content;
+	const expandedTemplate = expandEachBlocks(conditionalTemplate, values, validateValue);
+	const generated = processTokens(expandedTemplate, values, validateValue).content;
 	const unresolved = processTokens(generated).expressions;
 	if (unresolved.length > 0) {
 		throw new Error(`Unresolved interpolation values: ${[...new Set(unresolved)].join(", ")}`);

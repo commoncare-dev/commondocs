@@ -6,6 +6,8 @@ import { renderInterpolatedTemplate } from "../../../scripts/generate-interpolat
 
 import { evaluateOperationalEvents, operationalEvents, shiftDate } from "./notice-events.mjs";
 
+import { continuationRegimes, evaluateStateContinuation, stateContinuationEvents } from "./state-continuation.mjs";
+
 const here = new URL("./", import.meta.url);
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
 const chip = await readJson(new URL("data/chip-programs.json", here));
@@ -22,7 +24,7 @@ export const noticeCatalog = Object.freeze(Object.fromEntries([
   "employer-chip", "medicare-part-d-creditable", "medicare-part-d-noncreditable",
   "whcra-annual", "whcra-enrollment", "hipaa-special-enrollment",
   "marketplace-offer", "marketplace-no-offer", "cobra-general", "cobra-election",
-  "cobra-unavailability", "cobra-early-termination",
+  "cobra-unavailability", "cobra-early-termination", "ca-cobra-employer-report", "ny-employment-termination", "oh-continuation-election",
 ].map((id) => [id, `models/${id}.md`]).concat([
   ["sbc", "models/source/cms-sbc-template.pdf"],
 ])));
@@ -38,6 +40,16 @@ export async function renderNotice(idOrPath, values) {
   const { id, path } = resolveNotice(idOrPath);
   if (id.startsWith("marketplace-") && values.plan?.marketplace?.offersHealthPlan !== (id === "marketplace-offer")) {
     throw new Error("Marketplace variant must match whether the employer offers coverage");
+  }
+  if (id === "ny-employment-termination") {
+    date(values.notice?.date, "notice.date");
+    date(values.event?.date, "employment termination date");
+    validateBenefitCancellations(values.event?.benefitCancellations);
+  }
+  if (id === "oh-continuation-election") {
+    date(values.notice?.date, "notice.date");
+    date(values.event?.coverageLossOn, "coverage loss date");
+    validateMonthlyContribution(values.event?.monthlyContribution);
   }
   if (id === "cobra-election") {
     const sent = date(values.notice?.date, "notice.date");
@@ -65,13 +77,11 @@ export async function renderNotice(idOrPath, values) {
     }
   }
   const template = await readFile(new URL(path, here), "utf8");
-  const { content, replacedTokens } = renderInterpolatedTemplate(template.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ""), values);
-  for (const token of replacedTokens) {
-    const name = token.split("|")[0];
-    const value = name.split(".").reduce((current, key) => current?.[key], values);
-    if (typeof value === "number") continue;
-    if (typeof value !== "string" || !value.trim()) throw new Error(`Expected a nonempty value for ${name}`);
-  }
+  const { content } = renderInterpolatedTemplate(template.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ""), values, {
+    validateValue(value, name) {
+      if (typeof value !== "number" && !nonempty(value)) throw new Error(`Expected a nonempty value for ${name}`);
+    },
+  });
   return content.trimStart();
 }
 
@@ -91,11 +101,12 @@ function date(value, field) {
 }
 
 function stateOf(person) {
+  const candidates = zipStates.get(person.zip?.slice(0, 5)) ?? [];
   if (person.state !== undefined) {
     if (!states.has(person.state)) throw new Error(`Invalid residence state for ${person.id}`);
-    return { state: person.state, source: "residence" };
+    const zipConflict = candidates.length && !candidates.includes(person.state);
+    return { state: person.state, source: "residence", ...(zipConflict ? { zipConflict: [...candidates] } : {}) };
   }
-  const candidates = zipStates.get(person.zip?.slice(0, 5)) ?? [];
   if (candidates.length === 1) return { state: candidates[0], source: "census-zcta" };
   return { state: null, source: candidates.length ? "ambiguous-zip" : "unresolved-zip", candidates: [...candidates] };
 }
@@ -165,7 +176,8 @@ function validate(input) {
   const benefitIds = new Set();
   for (const option of plan.benefitOptions ?? []) {
     if (!option || !nonempty(option.id) || benefitIds.has(option.id)) throw new Error("Benefit options require distinct IDs");
-    keys(option, ["id", "sbcRef", "changeNoticeRef"], "benefit option");
+    keys(option, ["id", "sbcRef", "changeNoticeRef", "stateContinuation"], "benefit option");
+    if (option.stateContinuation !== undefined) validateStateContinuation(option.stateContinuation);
     for (const field of ["sbcRef", "changeNoticeRef"]) {
       if (option[field] !== undefined && !nonempty(option[field])) throw new Error(`${field} must be a nonempty reference`);
     }
@@ -195,6 +207,7 @@ function validate(input) {
     const eventKeys = new Set();
     for (const event of person.events ?? []) {
       if (!event || (!medicareEvents.has(event.type) && !Object.hasOwn(operationalEvents, event.type) &&
+          !Object.hasOwn(stateContinuationEvents, event.type) &&
           !["first-enrollment-offer", "health-enrollment", "drug-coverage-end"].includes(event.type))) {
         throw new Error(`Unknown event for ${id}: ${event?.type}`);
       }
@@ -208,15 +221,37 @@ function validate(input) {
       eventKeys.add(eventKey);
       const medicare = medicareEvents.has(event.type) || event.type === "drug-coverage-end";
       const sbc = event.type.startsWith("sbc-");
+      const continuation = Object.hasOwn(stateContinuationEvents, event.type);
       keys(event, ["type", "date", "id", ...(operationalEvents[event.type] ?? []),
         ...(medicare ? ["drugOptionIds", "partDEligible", "previousCoverageCreditable", ...(event.type === "part-d-request" ? ["coverageOn"] : [])] : []),
-        ...(sbc ? ["benefitOptionIds"] : []), ...(event.type.startsWith("cobra-") ? ["details"] : [])], `${id} event`);
-      for (const key of ["partDEligible", "employerReported", "carrierRenewalPending"]) {
+        ...(sbc ? ["benefitOptionIds"] : []), ...(continuation ? stateContinuationEvents[event.type] : []),
+        ...(event.type.startsWith("cobra-") && !continuation ? ["details"] : [])], `${id} event`);
+      for (const key of ["partDEligible", "employerReported", "carrierRenewalPending", "eligibleForStateContinuation", "stateContinuationElected"]) {
         if (event[key] !== undefined && typeof event[key] !== "boolean") throw new Error(`${id} event ${key} must be boolean`);
       }
-      for (const key of ["electionDueOn", "qualifyingEventOn", "coverageLossOn", "terminationOn", "carrierIssuedOn", "carrierConfirmedOn", "coverageOn"]) {
+      for (const key of ["electionDueOn", "qualifyingEventOn", "coverageLossOn", "terminationOn", "carrierIssuedOn", "carrierConfirmedOn", "coverageOn", "noticeReceivedOn", "terminationCommunicatedOn"]) {
         if (event[key] !== undefined) date(event[key], `${id} event ${key}`);
       }
+      if (event.lossReason !== undefined && !["employment-termination", "reduction-in-hours", "other"].includes(event.lossReason)) {
+        throw new Error(`${id} event lossReason is invalid`);
+      }
+      if (event.employmentState !== undefined && !states.has(event.employmentState)) {
+        throw new Error(`${id} event employmentState must be a state code`);
+      }
+      if (event.benefitCancellations !== undefined) validateBenefitCancellations(event.benefitCancellations);
+      if (event.workingWeekdays !== undefined && (!Array.isArray(event.workingWeekdays) || !event.workingWeekdays.length ||
+          new Set(event.workingWeekdays).size !== event.workingWeekdays.length ||
+          event.workingWeekdays.some((day) => !Number.isInteger(day) || day < 0 || day > 6))) {
+        throw new Error(`${id} event workingWeekdays must contain distinct weekday numbers from 0 to 6`);
+      }
+      if (event.monthlyContribution !== undefined) validateMonthlyContribution(event.monthlyContribution);
+      if (event.familyEvent !== undefined && !["severance", "death", "retirement"].includes(event.familyEvent)) {
+        throw new Error(`${id} event familyEvent is invalid`);
+      }
+      if (event.type === "state-continuation-election" && event.date > input.asOf) {
+        throw new Error(`${id} state continuation election date is after asOf`);
+      }
+      if (event.noticeReceivedOn > input.asOf) throw new Error(`${id} event noticeReceivedOn is after asOf`);
       if (event.id !== undefined && !nonempty(event.id)) throw new Error(`${id} event ID must be a nonempty string`);
       if (event.benefitOptionIds !== undefined &&
         (!Array.isArray(event.benefitOptionIds) || new Set(event.benefitOptionIds).size !== event.benefitOptionIds.length ||
@@ -246,6 +281,41 @@ function keys(value, allowed, field) {
   }
 }
 
+function validateBenefitCancellations(benefits) {
+  if (!Array.isArray(benefits)) throw new Error("benefitCancellations must be an array");
+  for (const benefit of benefits) {
+    if (!benefit || !nonempty(benefit.name)) throw new Error("A cancelled benefit requires a name");
+    keys(benefit, ["name", "endsOn"], "cancelled benefit");
+    date(benefit.endsOn, "benefit cancellation date");
+  }
+}
+
+function validateMonthlyContribution(amount) {
+  if (!Number.isFinite(amount) || amount < 0 || Number(amount.toFixed(2)) !== amount) {
+    throw new Error("monthlyContribution must be a nonnegative dollar amount with at most two decimal places");
+  }
+}
+
+function validateStateContinuation(coverage) {
+  if (!coverage || typeof coverage !== "object" || Array.isArray(coverage)) {
+    throw new Error("stateContinuation must be an object");
+  }
+  keys(coverage, ["funding", "policyState", "regime", "noticeSender"], "stateContinuation");
+  if (coverage.funding !== undefined && !["fully-insured", "self-funded-erisa"].includes(coverage.funding)) {
+    throw new Error("stateContinuation funding must be fully-insured or self-funded-erisa");
+  }
+  if (coverage.policyState !== undefined && !states.has(coverage.policyState)) {
+    throw new Error("stateContinuation policyState must be a state code");
+  }
+  if (coverage.regime !== undefined && (!Object.hasOwn(continuationRegimes, coverage.regime) ||
+      continuationRegimes[coverage.regime] !== coverage.policyState || coverage.funding !== "fully-insured")) {
+    throw new Error("stateContinuation regime must match the governing state of a fully insured option");
+  }
+  if (coverage.noticeSender !== undefined && !["carrier", "employer", "policyholder", "administrator"].includes(coverage.noticeSender)) {
+    throw new Error("stateContinuation noticeSender is invalid");
+  }
+}
+
 function evaluateChip(person, residence, plan, annual, asOf, entry) {
   if (person.role && person.role !== "employee") return;
   const dueOn = annual.chipDate;
@@ -265,6 +335,10 @@ function evaluateChip(person, residence, plan, annual, asOf, entry) {
     return;
   }
   if (plan.medicalCareStates && !plan.medicalCareStates.some((state) => chip.states.includes(state))) return;
+  if (residence.zipConflict) {
+    entry("review", "employer-chip", dueOn, "Confirm the employee’s residence. The supplied state and ZIP point to different states.");
+    return;
+  }
   if (residence.source === "residence" && !chip.states.includes(residence.state)) return;
   if (!plan.medicalCareStates) entry("review", "employer-chip", dueOn, "Confirm the plan provides medical care in a premium-assistance state.");
   if (!chip.states.includes(residence.state)) {
@@ -363,7 +437,12 @@ export function generateNoticePlan(input) {
         const delivery = history.get(obligationId);
         item.obligationId = obligationId;
         item.status = delivery ? "delivered" : disposition === "manual" ? "manual" : "pending";
-        if (delivery) item.delivery = { ...delivery, onTime: dueOn && (dateBasis.includes("deadline") || dateBasis === "at-hire") ? delivery.deliveredOn <= dueOn : null };
+        if (delivery) {
+          const hasDeadline = dueOn && (dateBasis.includes("deadline") || dateBasis === "at-hire");
+          item.delivery = { ...delivery, onTime: hasDeadline
+            ? delivery.deliveredOn <= dueOn && (!item.noticeWindowOpensOn || delivery.deliveredOn >= item.noticeWindowOpensOn)
+            : null };
+        }
         notices.push(item);
       }
     };
@@ -400,8 +479,12 @@ export function generateNoticePlan(input) {
           plan.whcraApplies ? "Enrollment in coverage subject to WHCRA." : "Confirm WHCRA applicability.");
       }
     }
-    evaluateOperationalEvents(input, person, (event, disposition, id, dueOn, dateBasis, reason, context) =>
-      add(event.type, dateBasis, event)(disposition, id, dueOn, reason, context));
+    const record = (event, disposition, id, dueOn, dateBasis, reason, context) =>
+      add(event.type, dateBasis, event)(disposition, id, dueOn, reason, context);
+    evaluateOperationalEvents(input, person, record);
+    for (const event of person.events ?? []) {
+      if (Object.hasOwn(stateContinuationEvents, event.type)) evaluateStateContinuation(input, person, event, record);
+    }
     return { personId: person.id, residence, householdId: person.householdId, deliveryAddressId: person.deliveryAddressId, notices, review };
   });
   const evaluatedCycles = Object.keys(annual).filter((key) => ["chipDate", "whcraDate", "medicareYear"].includes(key));

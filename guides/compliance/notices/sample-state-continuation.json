@@ -1,0 +1,81 @@
+{
+  "asOf": "2026-11-29",
+  "businessClosedDates": ["2026-11-26"],
+  "plan": {
+    "id": "example-state-continuation",
+    "cobraApplies": true,
+    "cobraEmployerIsAdministrator": false,
+    "benefitOptions": [
+      { "id": "medical-ca", "stateContinuation": { "funding": "fully-insured", "policyState": "CA", "regime": "ca-dmhc" } },
+      { "id": "medical-ny", "stateContinuation": { "funding": "fully-insured", "policyState": "NY", "regime": "ny-insured" } },
+      { "id": "medical-tx", "stateContinuation": { "funding": "fully-insured", "policyState": "TX", "regime": "tx-insured" } },
+      { "id": "medical-wa", "stateContinuation": { "funding": "fully-insured", "policyState": "WA" } }
+    ]
+  },
+  "people": [
+    {
+      "id": "employee-a",
+      "role": "employee",
+      "state": "NV",
+      "zip": "89101",
+      "events": [
+        {
+          "id": "loss-a",
+          "type": "coverage-loss",
+          "date": "2026-11-17",
+          "qualifyingEventOn": "2026-11-17",
+          "coverageLossOn": "2026-12-01",
+          "lossReason": "employment-termination",
+          "noticeReceivedOn": "2026-11-19",
+          "eligibleForStateContinuation": true,
+          "benefitOptionIds": ["medical-ca"]
+        }
+      ]
+    },
+    {
+      "id": "employee-b",
+      "role": "employee",
+      "events": [
+        {
+          "id": "loss-b",
+          "type": "coverage-loss",
+          "date": "2026-11-24",
+          "coverageLossOn": "2026-12-01",
+          "lossReason": "employment-termination",
+          "eligibleForStateContinuation": true,
+          "benefitOptionIds": ["medical-ny"]
+        }
+      ]
+    },
+    {
+      "id": "beneficiary-c",
+      "role": "cobra",
+      "events": [
+        {
+          "id": "exhaustion-c",
+          "type": "cobra-exhaustion",
+          "date": "2026-11-16",
+          "coverageLossOn": "2027-01-01",
+          "stateContinuationElected": false,
+          "eligibleForStateContinuation": true,
+          "benefitOptionIds": ["medical-tx"]
+        }
+      ]
+    },
+    {
+      "id": "employee-d",
+      "role": "employee",
+      "events": [
+        {
+          "id": "loss-d",
+          "type": "coverage-loss",
+          "date": "2026-11-24",
+          "coverageLossOn": "2026-12-01",
+          "lossReason": "employment-termination",
+          "eligibleForStateContinuation": true,
+          "benefitOptionIds": ["medical-wa"]
+        }
+      ]
+    }
+  ]
+}

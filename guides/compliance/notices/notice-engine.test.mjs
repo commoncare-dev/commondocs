@@ -228,3 +228,150 @@ test("honors the insured SBC renewal exception and keeps missing dates or render
   assert.equal(renews.notices[1].dateBasis, "awaiting-carrier");
   assert.deepEqual(result.deliveryGroups.flatMap(({ recipients }) => recipients.map(({ personId }) => personId)), ["renews"]);
 });
+
+const stateSample = JSON.parse(await readFile(new URL("sample-state-continuation.json", import.meta.url)));
+
+test("uses the policy's governing law for state continuation and routes unconfigured states to review", async () => {
+  const { people: [california, newYork, texas, washington], deliveryGroups } = await renderNoticePlan(stateSample);
+  assert.equal(california.residence.state, "NV");
+  assert.deepEqual(california.notices.map(({ id, dueOn, responsibleParty }) => [id, dueOn, responsibleParty]), [
+    ["ca-cobra-employer-report", "2026-12-17", "employer"],
+    ["ca-cobra-election", "2026-12-03", "carrier"],
+  ]);
+  assert.equal(california.notices[0].recipientType, "carrier");
+  assert.deepEqual(ids(newYork), ["ny-continuation-election"]);
+  assert.equal(newYork.notices[0].dueOn, null);
+  assert.equal(texas.notices[0].noticeWindowOpensOn, "2026-11-02");
+  assert.equal(texas.notices[0].dueOn, "2026-12-02");
+  assert.equal(washington.review[0].jurisdiction, "WA");
+  assert.equal(washington.review[0].id, "state-continuation");
+  assert.deepEqual(deliveryGroups, []);
+});
+
+test("Texas uses five business days for late discovery and distinguishes federal-only elections", () => {
+  const input = structuredClone(stateSample);
+  const event = input.people[2].events[0];
+  const getTexas = () => generateNoticePlan(input).people[2];
+  event.coverageLossOn = "2026-12-01";
+  event.date = "2026-11-24";
+  assert.equal(getTexas().notices[0].dueOn, "2026-12-02");
+  delete input.businessClosedDates;
+  assert.match(getTexas().review[0].reason, /nonbusiness dates/);
+  delete event.stateContinuationElected;
+  assert.match(getTexas().review[0].reason, /only federal COBRA/);
+  event.stateContinuationElected = true;
+  assert.deepEqual(getTexas().notices, []);
+  assert.deepEqual(getTexas().review, []);
+});
+
+test("state continuation remains independent of federal COBRA and preserves evidence across receipt updates", () => {
+  const input = structuredClone(stateSample);
+  input.plan.cobraApplies = false;
+  const [employee] = input.people;
+  const before = generateNoticePlan(input).people[0].notices[0];
+  employee.events[0].noticeReceivedOn = "2026-11-20";
+  employee.events[0].coverageLossOn = "2026-12-02";
+  input.deliveryHistory = [{ obligationId: before.obligationId, deliveredOn: "2026-11-20", evidenceRef: "carrier-receipt" }];
+  const [report, election] = generateNoticePlan(input).people[0].notices;
+  assert.equal(report.status, "delivered");
+  assert.equal(report.delivery.onTime, true);
+  assert.equal(election.dueOn, "2026-12-04");
+  input.plan.benefitOptions[0].stateContinuation = { funding: "self-funded-erisa" };
+  assert.deepEqual(generateNoticePlan(input).people[0].notices, []);
+  input.plan.benefitOptions[0].stateContinuation = { funding: "fully-insured", policyState: "NY", regime: "ca-dmhc" };
+  assert.throws(() => generateNoticePlan(input), /regime must match/);
+});
+
+test("sends state and ZIP conflicts to CHIP review unless distributing to all employees", () => {
+  const input = { ...sample, people: [{ id: "conflict", role: "employee", state: "OH", zip: "10001" }] };
+  const [person] = generateNoticePlan(input).people;
+  assert.deepEqual(person.residence.zipConflict, ["NY"]);
+  assert.deepEqual(person.notices, []);
+  assert.match(person.review[0].reason, /different states/);
+  input.plan = { ...input.plan, chipDistribution: "all-employees" };
+  assert.deepEqual(ids(generateNoticePlan(input).people[0]), ["employer-chip"]);
+});
+
+test("renders the California employer report for carrier delivery", async () => {
+  const markdown = await renderNotice("ca-cobra-employer-report", {
+    plan: { sponsorName: "Example Employer", contact: { name: "Benefits", phone: "555-0100" } },
+    carrier: { name: "Example Health Plan", groupContractId: "GROUP-42" },
+    recipient: { name: "Example Employee", memberId: "MEMBER-42" },
+    notice: { date: "2026-11-29" },
+    event: { ...stateSample.people[0].events[0], lossReason: "Termination of employment" },
+  });
+  assert.match(markdown, /GROUP-42/);
+  assert.match(markdown, /Termination of employment/);
+  assert.match(markdown, /2026-11-17/);
+});
+
+const prioritySample = JSON.parse(await readFile(new URL("sample-priority-state-notices.json", import.meta.url)));
+
+test("renders New York and Ohio notices with separate employment and policy deadlines", async () => {
+  const { people: [newYork, ohio, pennsylvania, texas], deliveryGroups } = await renderNoticePlan(prioritySample);
+  assert.equal(newYork.residence.state, "NJ");
+  assert.equal(newYork.notices[0].jurisdiction, "NY");
+  assert.equal(newYork.notices[0].dueOn, "2026-12-02");
+  assert.match(newYork.notices[0].markdown, /terminated effective \*\*November 24, 2026\*\*/);
+  assert.match(newYork.notices[0].markdown, /Group medical coverage ends on November 30, 2026/);
+  assert.match(newYork.notices[0].markdown, /Group dental coverage ends on November 24, 2026/);
+  assert.equal(ohio.notices[0].dueOn, "2026-11-25");
+  assert.match(ohio.notices[0].markdown, /\$407\.25/);
+  assert.equal(pennsylvania.notices[0].dueOn, "2026-12-04");
+  assert.equal(pennsylvania.notices[0].recipientType, "carrier");
+  assert.equal(pennsylvania.notices[0].responsibleParty, "administrator");
+  assert.equal(texas.notices[0].dueOn, "2026-11-27");
+  assert.equal(texas.notices[0].dependentElectionDueOn, "2027-01-22");
+  assert.equal(texas.notices[0].responsibleParty, "policyholder");
+  assert.match(texas.notices[0].reason, /premium and necessary enrollment forms/);
+  assert.deepEqual(deliveryGroups.flatMap(({ recipients }) => recipients.map(({ personId }) => personId)), ["employee-ny", "employee-oh"]);
+});
+
+test("flags missing facts for New York, Ohio, and Texas and keeps other regimes on review", () => {
+  const input = structuredClone(prioritySample);
+  const [newYork, ohio, pennsylvania, texas] = input.people;
+  delete newYork.events[0].benefitCancellations;
+  delete ohio.events[0].terminationCommunicatedOn;
+  delete texas.events[0].noticeReceivedOn;
+  pennsylvania.events[0].benefitOptionIds = ["medical-oh"];
+  const { people } = generateNoticePlan(input);
+  assert.deepEqual(people.map((person) => person.notices), [[], [], [], []]);
+  assert.equal(people[0].review[0].dueOn, "2026-12-02");
+  assert.match(people[0].review[0].reason, /exact cancellation dates/);
+  assert.match(people[1].review[0].reason, /termination communication date/);
+  assert.match(people[2].review[0].reason, /this policy and event/);
+  assert.match(people[3].review[0].reason, /received notice/);
+});
+
+test("uses a nonstandard working week and preserves separate evidence for carrier and family notices", () => {
+  const input = structuredClone(prioritySample);
+  input.people[0].events[0].workingWeekdays = [1, 2, 3, 4, 5, 6];
+  input.people[1].events[0].monthlyContribution = 0;
+  input.people[3].events[0].familyEvent = "severance";
+  const { people } = generateNoticePlan(input);
+  assert.equal(people[0].notices[0].dueOn, "2026-12-01");
+  assert.deepEqual(ids(people[1]), ["oh-continuation-election"]);
+  assert.match(people[3].notices[0].citation, /308\(b\)/);
+  input.deliveryHistory = [
+    { obligationId: people[2].notices[0].obligationId, deliveredOn: "2026-11-29", evidenceRef: "carrier-confirmation" },
+    { obligationId: people[3].notices[0].obligationId, deliveredOn: "2026-11-27", evidenceRef: "dependent-packet" },
+  ];
+  const result = generateNoticePlan(input).people;
+  assert.equal(result[2].notices[0].delivery.onTime, true);
+  assert.equal(result[3].notices[0].status, "delivered");
+  assert.equal(result[3].notices[0].delivery.onTime, null);
+});
+
+test("validates priority notice inputs and confines the New York letter to New York employment", () => {
+  const input = structuredClone(prioritySample);
+  input.people[0].events[0].employmentState = "NJ";
+  assert.deepEqual(ids(generateNoticePlan(input).people[0]), []);
+  input.people[0].events[0].workingWeekdays = [];
+  assert.throws(() => generateNoticePlan(input), /workingWeekdays/);
+  delete input.people[0].events[0].workingWeekdays;
+  input.people[1].events[0].monthlyContribution = 407.251;
+  assert.throws(() => generateNoticePlan(input), /monthlyContribution/);
+  input.people[1].events[0].monthlyContribution = 407.25;
+  input.people[2].events[0].date = "2026-11-30";
+  assert.throws(() => generateNoticePlan(input), /election date is after asOf/);
+});

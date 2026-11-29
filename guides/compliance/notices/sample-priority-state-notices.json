@@ -1,0 +1,72 @@
+{
+  "asOf": "2026-11-29",
+  "businessClosedDates": ["2026-11-26"],
+  "plan": {
+    "id": "example-priority-state-notices",
+    "sponsorName": "Example Employer",
+    "contact": { "name": "Benefits Administration", "phone": "555-0100", "address": "123 Example Street, Columbus, OH 43085" },
+    "benefitOptions": [
+      { "id": "medical-oh", "stateContinuation": { "funding": "fully-insured", "policyState": "OH", "regime": "oh-insured" } },
+      { "id": "medical-pa", "stateContinuation": { "funding": "fully-insured", "policyState": "PA", "regime": "pa-mini-cobra" } },
+      { "id": "medical-tx", "stateContinuation": { "funding": "fully-insured", "policyState": "TX", "regime": "tx-insured" } }
+    ]
+  },
+  "people": [
+    {
+      "id": "employee-ny",
+      "name": "Casey Sample",
+      "state": "NJ",
+      "role": "employee",
+      "events": [{
+        "id": "ny-termination",
+        "type": "employment-termination",
+        "date": "2026-11-24",
+        "employmentState": "NY",
+        "benefitCancellations": [
+          { "name": "Group medical coverage", "endsOn": "2026-11-30" },
+          { "name": "Group dental coverage", "endsOn": "2026-11-24" }
+        ]
+      }]
+    },
+    {
+      "id": "employee-oh",
+      "name": "Taylor Sample",
+      "role": "employee",
+      "events": [{
+        "id": "oh-loss",
+        "type": "coverage-loss",
+        "date": "2026-11-27",
+        "coverageLossOn": "2026-11-30",
+        "terminationCommunicatedOn": "2026-11-25",
+        "lossReason": "employment-termination",
+        "eligibleForStateContinuation": true,
+        "monthlyContribution": 407.25,
+        "benefitOptionIds": ["medical-oh"]
+      }]
+    },
+    {
+      "id": "dependent-pa",
+      "role": "dependent",
+      "events": [{
+        "id": "pa-election",
+        "type": "state-continuation-election",
+        "date": "2026-11-20",
+        "eligibleForStateContinuation": true,
+        "benefitOptionIds": ["medical-pa"]
+      }]
+    },
+    {
+      "id": "spouse-tx",
+      "role": "spouse",
+      "events": [{
+        "id": "tx-family",
+        "type": "family-continuation",
+        "date": "2026-11-23",
+        "familyEvent": "death",
+        "noticeReceivedOn": "2026-11-27",
+        "eligibleForStateContinuation": true,
+        "benefitOptionIds": ["medical-tx"]
+      }]
+    }
+  ]
+}
