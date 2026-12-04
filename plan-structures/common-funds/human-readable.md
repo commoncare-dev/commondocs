@@ -396,7 +396,13 @@ On the excepted pathway, the default position for a genuinely employer-only, non
 
 After the EBHRA is filled, employer-only amounts may flow into the Health FSA only to the extent permitted by the Health FSA excepted-benefit rules and governing documents.
 
-On the ICHRA pathway, the EBHRA allocation is zero. The ICHRA amount is established in advance under the governing plan terms. When the employee accepts the ICHRA and maintains qualifying coverage, any amount remaining after premium reimbursement can serve as the CommonFunds primary layer for eligible nonpremium expenses—but only when those expenses are reimbursable under the ICHRA document.
+For each employee offered CHOICE/ICHRA, EBHRA capacity is zero even after an opt-out. The ICHRA amount is established in advance under the governing plan terms. When the employee accepts the ICHRA and maintains qualifying coverage, any amount remaining after premium reimbursement can serve as the CommonFunds primary layer for eligible nonpremium expenses—but only when those expenses are reimbursable under the ICHRA document.
+
+#### How CommonCare reports an opt-out allowance
+
+The report uses the saved contribution calculation for the enrollment in force each month. That calculation applies direct contributions to their coverage and uses the cafeteria credit for remaining eligible benefits. CommonFunds uses the cafeteria dollars left after other eligible benefit costs and cash payable as wages. It uses the saved cash ceiling to identify any cashable portion directed to the Health FSA. Only employer-only dollars from months without an ICHRA offer can fund the EBHRA.
+
+A whole-allowance opt-out condition gates health flex and cash. A cash-only opt-out condition leaves benefit eligibility in place and still requires any configured qualified-benefit minimum for wages. An opt-out can open a separately adopted fallback, with zero new EBHRA funding for that month. Any unused ICHRA balance stays in the ICHRA ledger. If the recorded contribution calculation is missing or disagrees with the recorded waiver and offer, the report shows the account for review.
 
 ---
 
@@ -480,13 +486,15 @@ cashable flex elected to FSA
 
 A standalone employer contribution offered only inside the Health FSA is different: it does not satisfy the affordability rule merely because the FSA reimburses §213(d) expenses. The credit must have been made available under the cafeteria plan for MEC premiums.
 
-### Why CommonCare does not default every employer dollar to the ICHRA
+### CHOICE allowance and flex fallback
 
-An ICHRA dollar requires participation in qualifying individual coverage. That can create a poor incentive: select the coverage category the ICHRA recognizes or forfeit part of the employer's compensation package.
+For a sponsor that adopts the [CHOICE either/or design](../choice-ichra/human-readable.md#one-employer-allowance-two-election-paths), the employer allowance funds the ICHRA when the employee accepts and substantiates qualifying individual coverage or Medicare. Reimburse eligible premiums first. If the ICHRA covers nonpremium expenses, the remaining ICHRA balance is the primary CommonFunds layer for those expenses.
 
-An employer may deliberately accept some §4980H(b) exposure instead of eliminating every theoretical affordability gap. Penalty B is employee-specific and arises only when the other statutory conditions occur, including the employee's receipt of a premium tax credit. An employer offering strong overall benefits may decide that preserving employee flexibility is worth more than closing the final portion of the gap for every employee.
+Keep any unused ICHRA amount in the ICHRA and apply the plan's reimbursement and carryover terms. An independent flex credit must have its own adopted amount or formula. Do not calculate that credit from the employee's unused ICHRA balance. Revenue Ruling 2005-24 treats linked rights to taxable or nontaxable benefits as part of the HRA analysis, even when documented separately. [Revenue Ruling 2005-24](https://www.irs.gov/pub/irs-drop/rr-05-24.pdf)
 
-Other employers will prefer certainty. The engine therefore does not make that policy decision silently. It asks the employer how much of the calculated affordability gap to close.
+After a valid opt-out, an employee who meets the separately adopted cafeteria-plan conditions may receive up to the corresponding amount as flex or health flex. Keep the ICHRA and fallback mutually exclusive for the same employee and period. Apply the Health FSA salary-reduction and employer-funding rules to any fallback amount directed to the Health FSA. Keep the EBHRA allocation at zero on either branch. [Federal HRA final rules](https://www.irs.gov/irb/2019-28_IRB)
+
+For affordability and premium tax credits, use the actual ICHRA offer and the relevant treatment of the fallback under its adopted terms. The same headline allowance does not establish the same tax or affordability result on both paths. [IRS Publication 974](https://www.irs.gov/publications/p974)
 
 ### Sponsor priority settings
 

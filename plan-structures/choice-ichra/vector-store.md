@@ -6,8 +6,8 @@ schema_version: "1.0"
 source_document: plan-structures/choice-ichra/human-readable.md
 metadata_document: plan-structures/choice-ichra/metadata.yaml
 ai_instructions_document: plan-structures/choice-ichra/AI-instructions.md
-source_commit: 7c761ddb3ef1a90bb0dd2e95470faa40f83d9bb7
-source_sha256: 346948dbf36718b17ad1d6978c9d79692d85d5a4daffbfc80448f7473c705b55
+source_commit: d12d40413bd43164c483b4527bddf48695d543e7
+source_sha256: f02cb433f1ed85f7edbc975281bf87766239f57e81105a02dc111b9e759f9cdd
 metadata_sha256: 9b769bd2d50959f57bfb1171245902f69217a5d83d81470045364dd1d8325bb9
 ai_instructions_sha256: e70ac6b8de6ae8ab07d3f21fe095485dc5489c15e3635d8500f01f4e9569a49e
 generation_method: deterministic-markdown-conversion
@@ -293,13 +293,46 @@ CHOICE separates four functions that are often collapsed into one employer contr
 
 These components can appear together in one enrollment and payroll experience while retaining their separate legal classifications.
 
-<!-- record_id: product.choice.document-defaults -->
-### Document defaults
-> Retrieval context: CHOICE — The CHOICE funding architecture > Document defaults
+<!-- record_id: product.choice.one-employer-allowance-two-election-paths -->
+### One employer allowance, two election paths
+> Retrieval context: CHOICE — The CHOICE funding architecture > One employer allowance, two election paths
 
-The standard CHOICE ICHRA amount is **$1 per month** unless the Employer adopts a different ICHRA amount. It is separate from health-flex credits, general flex credits, and Employee salary reductions. The required notice must still disclose the actual Participant-specific ICHRA maximum. Document generation maps an expressly configured flat coverage-specific ICHRA contribution when present; otherwise it uses the $1 default rather than treating a general allowance or percentage contribution as the ICHRA amount.
+A sponsor can design CHOICE around one employer allowance with two mutually exclusive ways to receive it. Adopt the ICHRA maximum in advance for each permitted class, subject to the same-terms rules below. Disclose the actual maximum in the ICHRA notice and show both paths at enrollment when the sponsor has adopted a fallback.
 
-Document setup uses the Plan's eligible class, standard same-terms wording, qualifying individual/Medicare premium reimbursement (additional expenses only if expressly adopted), and a 180-day post-participation claims runout unless another runout term is expressly adopted. These are standard document terms, not mandatory custom answers.
+#### Accepts CHOICE and substantiates qualifying individual insurance or Medicare for the covered people and period
+<!-- record_id: product.choice.the-choice-funding-architecture-one-employer-allowance-two-election-path.accepts-choice-and-substantiates-qualifying-individual-insurance-or-medi; record_type: table-row -->
+- Context: CHOICE — The CHOICE funding architecture > One employer allowance, two election paths
+- Employee decision and evidence: Accepts CHOICE and substantiates qualifying individual insurance or Medicare for the covered people and period
+- Funding: Direct the adopted employer allowance to the ICHRA first. Reimburse eligible premiums up to the adopted amount. Any remaining ICHRA balance may reimburse nonpremium expenses only when the plan permits.
+
+#### Validly opts out and substantiates the other coverage required by a separately adopted cafeteria-plan benefit
+<!-- record_id: product.choice.the-choice-funding-architecture-one-employer-allowance-two-election-path.validly-opts-out-and-substantiates-the-other-coverage-required-by-a-sepa; record_type: table-row -->
+- Context: CHOICE — The CHOICE funding architecture > One employer allowance, two election paths
+- Employee decision and evidence: Validly opts out and substantiates the other coverage required by a separately adopted cafeteria-plan benefit
+- Funding: The cafeteria plan may offer a flex or health-flex credit up to the corresponding allowance, subject to that benefit’s own terms, eligibility and limits. ICHRA reimbursements are unavailable for the opted-out period.
+
+#### Decision or required evidence is pending
+<!-- record_id: product.choice.the-choice-funding-architecture-one-employer-allowance-two-election-path.decision-or-required-evidence-is-pending; record_type: table-row -->
+- Context: CHOICE — The CHOICE funding architecture > One employer allowance, two election paths
+- Employee decision and evidence: Decision or required evidence is pending
+- Funding: Keep funding pending for the affected path until the decision and evidence are recorded.
+
+
+A participant who already has qualifying individual coverage or Medicare may use it to substantiate ICHRA participation, even if it was purchased outside CommonCare. A spouse’s group plan can satisfy a fallback condition if the sponsor’s adopted terms allow it. It cannot substantiate ICHRA integration. A coverage declaration can count for ICHRA only when it meets the plan’s substantiation procedures. Collect the election and the applicable evidence separately. [45 CFR §146.123(c)](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-146/subpart-B/section-146.123)
+
+Treat the fallback as a separate adopted benefit. Apply its own coverage conditions, cashability and permitted-use rules, and review its treatment for affordability and premium tax credits before adopting it. The employee’s opt-out changes access, while the amount of the ICHRA offer remains the amount established under its governing terms. Use one branch for each employee and period, with separate ledgers and no duplicate allocation. An ICHRA offer also rules out EBHRA for that employee, including after opt-out. [Federal HRA final rules](https://www.irs.gov/irb/2019-28_IRB) · [IRS Publication 974](https://www.irs.gov/publications/p974)
+
+In CommonCare, use **Allowance available only if opted out of** on the separate fallback and select the ICHRA coverage. The participant needs a recorded opt-out from that offer. An unanswered election or a waiver that conflicts with a recorded election or qualifying coverage affirmation does not open the fallback. Use **Cashable only if opted out of** when the benefit credit is otherwise available and the opt-out governs only the cash portion. Any qualified-benefit minimum for cash still applies. Record any other coverage evidence required by the adopted terms separately.
+
+An employee who accepts a $500 ICHRA and submits a $300 covered premium claim still has $200 in the ICHRA. The plan can reimburse an eligible dental premium or other eligible expense from that balance if the adopted terms cover it. Keep a separate health-flex benefit independent of ICHRA utilization. An offer of more flex as the employee leaves more of the ICHRA unused can be treated as a linked right to another benefit, even if the flex is noncashable and documented separately. [IRS Notice 2002-45](https://www.irs.gov/pub/irs-drop/n-02-45.pdf) · [Revenue Ruling 2005-24](https://www.irs.gov/pub/irs-drop/rr-05-24.pdf)
+
+This gives the employer a way to make a meaningful ICHRA offer where Marketplace plans are a better fit. An ICHRA can reimburse eligible Marketplace premiums when the employee participates and substantiates coverage. Section 125 cannot pay the unreimbursed portion of a Marketplace QHP premium. An employee who opts out may qualify for PTC only if the ICHRA is unaffordable and the other PTC requirements are met. [Federal HRA final rules](https://www.irs.gov/irb/2019-28_IRB) · [IRS premium tax credit Q&A](https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit)
+
+<!-- record_id: product.choice.document-terms -->
+### Document terms
+> Retrieval context: CHOICE — The CHOICE funding architecture > Document terms
+
+Record the adopted ICHRA amount and any separate fallback terms in the applicable plan documents, notices and enrollment records. Qualifying individual or Medicare premium reimbursement is the standard coverage basis. Add other expenses only when expressly adopted. The template uses a 180-day post-participation claims runout unless the sponsor adopts another term.
 
 <!-- record_id: product.choice.how-ichra-contribution-amounts-may-vary -->
 ### How ICHRA contribution amounts may vary

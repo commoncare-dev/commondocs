@@ -22,7 +22,7 @@ CHOICE may provide analysis and navigation concerning available individual cover
 
 # Coverage terms and records
 
-Eligibility, waiting periods, eligible ICHRA classes, and any permitted contribution variations follow the adopted Plan settings and enrollment records. The standard CHOICE ICHRA amount is $1 per month unless a different ICHRA amount is expressly adopted in those settings. Health-flex credits, general flex credits, and Employee salary reductions remain separate funding sources; a combined displayed allowance does not increase the ICHRA amount.
+Eligibility, waiting periods, eligible ICHRA classes, and any permitted contribution variations follow the adopted Plan settings and enrollment records. The ICHRA maximum is the amount expressly adopted in those settings and disclosed in the ICHRA notice. A separate cafeteria-plan benefit is available after an ICHRA opt-out only if the Employer adopts it under the applicable written terms and the Employee meets its eligibility and evidence requirements. An Employee cannot receive that fallback and ICHRA reimbursements for the same period. Health-flex credits, general flex credits, and Employee salary reductions remain separate funding sources; a combined displayed allowance does not increase the ICHRA amount.
 
 The ICHRA reimburses qualifying individual health insurance and Medicare premiums. Other medical expenses are reimbursable only if expressly included in the adopted ICHRA coverage terms. Claims incurred during participation may be submitted for 180 days after participation ends unless the adopted coverage terms provide a different runout period. This runout period does not extend coverage or change appeal deadlines.
 
