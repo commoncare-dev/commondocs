@@ -35,6 +35,7 @@ If your own group regularly has far more people exhaust the account, use your cl
 
 - [The design thesis](#the-design-thesis)
 - [How to understand the concept versus reality](#how-to-understand-the-concept-versus-reality)
+- [Who takes on the everyday out-of-pocket risk?](#who-takes-on-the-everyday-out-of-pocket-risk)
 - [Bounded partial self-funding](#bounded-partial-self-funding)
 - [Integrated group-plan HRA](#integrated-group-plan-hra-the-large-account-based-layer)
 - [The participant experience](#the-participant-experience)
@@ -113,6 +114,50 @@ Neither side of the spectrum is the required CommonFunded design. Greater flexib
 
 > [!IMPORTANT]
 > The quote demonstrates claims economics; it does not merge benefit components or override their rules. Final outcomes depend on employee elections, actual claims, the employer's adopted plan documents, and the legal requirements applicable to each component.
+
+---
+
+## Who takes on the everyday out-of-pocket risk?
+
+CommonFunded can use the premium savings from a higher deductible to pay eligible claims from an employer budget or to give employees a fixed contribution. The choice determines who bears the risk of a high-use year and who benefits when spending is low.
+
+### Pool a capped layer across the group
+
+Suppose an employer covers 10 employees, budgets $8,000 for a year and promises up to $2,000 per employee in eligible reimbursements. A flat $8,000 allocation would give each employee $800. With pooling, every employee can claim up to $2,000 as needed. The plan tracks each claim against that employee’s own limit, and the employer’s budget can absorb several full draws. An individual gets access to more protection because the group budgets for combined use. With fully insured major medical, the carrier still pays according to its policy for covered claims above the applicable cost-sharing limits.
+
+For a simple illustration, give each employee an independent 20% chance of drawing the full $2,000 and an 80% chance of drawing $0. The expected draw count is two, for $4,000 in expected reimbursements. With `K` full draws following a binomial distribution with 10 trials and probability 0.20, the $8,000 budget has three outcomes. [NIST binomial distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm)
+
+| Full draws | Reimbursement versus $8,000 budget | Probability |
+|---|---|---:|
+| 0–3 | Below budget | 87.91% |
+| 4 | Exactly on budget | 8.81% |
+| 5–10 | Over budget | 3.28% |
+
+The group stays within budget **96.72%** of the time in this example. If the $8,000 also equals the net annual premium reduction after incremental administrative costs, and these reimbursements represent the entire increase in cost sharing on the same care, the chance of coming out strictly ahead is **87.91%**. The chance of breaking even or losing money is **12.09%**. A different premium quote, budget or claim distribution changes those odds.
+
+The 20% input represents the chance of a **full draw under the reimbursement terms** in this illustration. A person can incur additional cost sharing without reaching the deductible and can use part of a benefit without exhausting it. A deductible-hit rate alone cannot determine savings or shortfall odds. Model partial claims, household limits and shared shocks where relevant, and stress-test the employer’s ability to pay. If all 10 exhaust the benefit, reimbursements total $20,000. The $8,000 is a planning budget. Employees’ benefits follow the adopted plan terms.
+
+### An HSA spreads costs over time. A pool spreads them across people.
+
+An employee who pays a lower premium can put part of the difference into an HSA and build a reserve across years. If that premium advantage consistently exceeds the added cost sharing on average, a decade of savings can make the higher-deductible choice more likely to pay off. A large bill in the first year can still come due before the reserve builds. [IRS guidance on keeping HSA funds](https://www.irs.gov/publications/p969)
+
+A group of 10 gets 10 person-years in one plan year, and a group of 100 gets 100. In the toy model above, give one employee $800 in annual premium savings and the same independent 20% chance of incurring $2,000 in added cost sharing each year. They have a 20% chance of losing money over one year. Over 10 years, they come out ahead if they have three or fewer high-cost years, an **87.91%** chance. That is the same arithmetic as the 10-employee pool over one year when it has $8,000 in net premium savings. A real household can have recurring expenses, coworkers can have costs rise together, and plan prices can change. Pooling reduces variation in the average cost when claims are sufficiently independent. The premium and claims still have to support a saving. [NIST binomial distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm)
+
+### Give employees a fixed contribution
+
+A fixed allowance or an employer HSA contribution for eligible employees gives the employer a defined funding commitment. The employee chooses among available coverage options and bears the costs beyond their own benefit. A funded HSA is employee-owned and portable. CommonFunds is an account-based benefit experience whose unused amounts follow the applicable reimbursement component’s rules. Pairing it with an HSA requires compatible coverage and reimbursement terms. [CommonFunds HSA compatibility](../common-funds/human-readable.md#hsa-compatibility-is-a-separate-test) · [IRS Publication 969](https://www.irs.gov/publications/p969)
+
+In a “with CommonFunds” quote, compare annual employee premiums plus cost sharing after usable employer funding. If the higher-deductible option costs $100 less per month in employee premiums and adds $600 in employer reimbursement the employee can actually use compared with the other option, its break-even point is $1,800 in additional annual cost sharing. At $1,000 in additional cost sharing it saves $800. At $2,500 it costs $700 more. When both options offer a contribution, count only the difference in usable funding. Employees can also compare their maximum exposure and cash needed before reimbursement. An available lower-deductible plan can be a better fit when expected use or the cost of a bad year outweighs the premium savings.
+
+### Let each household choose the option that fits
+
+An employee who expects an expensive prescription, recurring treatment or a planned procedure can choose a lower-deductible option when offered and when its premium, network and cost sharing work for their household. The rest of the group can keep the higher-deductible option. This can improve the value of the overall offering because the choice uses what each household already knows about its needs and ability to pay a large bill early.
+
+When elections change who enters the pooled option, reprice the actual or expected enrolled mix. Use each option’s quoted premiums, household tiers, contribution and reimbursement terms. Forecast take-up when elections are unknown and test other mixes. Savings for one household can coexist with higher costs for the employer or a different risk mix in either option.
+
+### Why a group might choose a fixed contribution
+
+Sharing risk has two sides. The same pool that helps pay your bills also means you help pay for the care your coworkers choose to use. If you prefer to keep those spending decisions separate, choose a defined contribution. Each employee gets a set amount and bears their own out-of-pocket risk beyond it.
 
 ---
 
@@ -668,11 +713,11 @@ The structural comparison holds care and prices fixed. To test a purchasing chan
 
 ---
 
-Why “better” has not been enough: learning from HSAs
+## What CommonFunded learns from HSAs
 
-HSAs have achieved broad adoption and are still badly underused. In the overwhelming majority of computable scenarios, an HSA-qualified design produces a better funding mix than paying additional premium to reduce the deductible—even before accounting for the HSA’s triple-tax advantage, investment growth, portability, and ability to pay for healthcare expenses that insurance handles poorly or not at all.
+An HSA-qualified design can use lower premiums to build a portable reserve for qualified expenses. The value depends on the premium difference, added cost sharing, employer contributions and when bills arrive. An early bill can make the first year hard to finance even when the longer-run comparison favors the higher deductible. A group can spread that timing risk across employees in one year. [Time and pooling example](#an-hsa-spreads-costs-over-time-a-pool-spreads-them-across-people) · [IRS Publication 969](https://www.irs.gov/publications/p969)
 
-If the math is so strong, why has adoption and funding remained weaker than it should be?
+Several factors can affect whether employees choose and fund an HSA.
 
 - **People react defensively to visible cost sharing.** The possibility of paying a claim personally weighs more heavily than premium already disappearing from payroll, even when the lower-deductible plan costs more under every modeled outcome.
 - **The HDHP rules are rigid.** Many first-dollar medical benefits make a participant ineligible to contribute to an HSA, even when those benefits would complement the high-deductible structure effectively.

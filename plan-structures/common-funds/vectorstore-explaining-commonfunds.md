@@ -6,8 +6,8 @@ schema_version: "1.0"
 source_document: plan-structures/common-funds/human-readable.md
 metadata_document: plan-structures/common-funds/metadata.yaml
 ai_instructions_document: plan-structures/common-funds/AI-instructions.md
-source_commit: d12d40413bd43164c483b4527bddf48695d543e7
-source_sha256: 73fd57d03ac4d9f354c4b56c813693e343cf553193395150b1678b12a03f7b81
+source_commit: c44b88de50c47836805d5a68f779575dd5857519
+source_sha256: c640099979aacb216b4bcf28f0c9e14d1e01697bae8afc7f552afc164ab51d89
 metadata_sha256: ec2da998690975e56cbbb2bd3f6e342a3faf67c8c52304eb46facc31c41c1c61
 ai_instructions_sha256: e70ac6b8de6ae8ab07d3f21fe095485dc5489c15e3635d8500f01f4e9569a49e
 generation_method: deterministic-commonfunds-split-conversion
@@ -273,12 +273,30 @@ This allows critical structural changes with the relationship of insurance to gr
 - Insurance premiums are significantly reduced due to the ability for the group and/or individual participants to select a much higher deductible.
 - CommonFunds for participants who are insured can create a double benefit. When expenses are billed to insurance and accumulate toward the deductible, those expenses can also be paid via CommonFunds. These amounts still accumulate toward the deductible for the insured, reducing the cost of possibly future expenses that exceed the deductible. This is the case because CommonFunds are excepted and do not coordinate with insurance.
 - Also, for insured participants, preventive care is covered with no-cost sharing, which reduces the expected CommonFunds claims and reduces the odds of depleting the funds.
-- Participant claims track to their individual account—they are not shared among other participants. This restores price sensitivity to the bulk of healthcare transactions by volume and rewards efficient consumption.
-- The risk is fully contained to the contribution amount, and funds remain employer property indefinitely unless paid out as claims. This creates a significant opportunity for experience gains (leftover money).
+- Each claim is tracked against the participant’s own benefit limits. The employer can budget for reimbursements across the group or commit a fixed contribution to each employee.
+- Each account has defined benefit limits. When the employer pays claims as incurred, aggregate reimbursement can run above or below budget. Unused employer reimbursement dollars can produce experience gains under the plan terms.
 
-In short, CommonFunds pushes health insurance back toward what it was meant to be: a major medical coverage layer, not a payment system for predictable claims. Of course, problems in the marketplace still exist that we wish did not, but it is fantastically effective given the circumstances. Compared with assigning the same dollars to additional insurance premium so the insurer can adjudicate routine expenses, CommonFunds has no meaningful structural downside. Employer exposure is capped, unused amounts may produce experience gains, and the Health FSA’s early-claim risk is counterbalanced by forfeitures.
+CommonFunds can help pair major-medical insurance with a separate budget for routine care. The quoted premium reduction, eligible claims and administrative costs determine whether that saves money. The reimbursement promise has defined limits, and the employer still needs to budget for high-use years and any Health FSA uniform-coverage exposure.
 
 Furthermore, CommonCare's implementation of this solution enables participant-level cherry-picking in the beneficial sense: each employee can select the available combination that produces the best projected economic result for themselves. A predictable high-cost claimant may belong in the lower-deductible plan, while a lower-utilizing participant may perform better with a high deductible and CommonFunds. The optimization favors the participant’s actual economics; it does not exclude or disadvantage people because they are expensive.
+
+---
+
+<!-- record_id: product.commonfunds.explaining.vector-store.who-takes-on-the-everyday-out-of-pocket-risk -->
+## Who takes on the everyday out-of-pocket risk?
+> Retrieval context: CommonFunds — Who takes on the everyday out-of-pocket risk?
+
+**The employer can pool a capped layer.** Buy insurance for larger covered claims and use an employer-funded reimbursement benefit for a defined share of eligible out-of-pocket costs. Each employee has access to their full benefit under the plan terms. The employer budgets for what employees are likely to claim in total. That is the leverage. A group of 10 can budget $8,000, or $800 per employee, and offer up to $2,000 per employee. Lower-use years leave more of the employer budget available for the employees who need care.
+
+With a lower-premium HSA-qualified plan, an employee can save some of the premium difference in an HSA over several years. A large bill can still arrive in year one, before those savings build up. A pool spreads that timing risk across people in the same year. Ten or 100 employees give the employer 10 or 100 person-years of experience in one plan year. When claims are sufficiently independent, high-use and low-use years tend to balance out across the group. [IRS guidance on keeping HSA funds](https://www.irs.gov/publications/p969)
+
+Suppose each employee independently has a 20% chance of drawing the full $2,000 and an 80% chance of drawing $0. In this simplified example, the group expects two full draws. The $8,000 budget covers four, so it takes five or more to go over budget. That happens **3.28%** of the time. Actual spending can be partial, and several claims can rise together. The employer needs enough cash to honor the plan’s benefits, up to $20,000 if all 10 use the full amount. The actual premium reduction, reimbursements and administration determine whether pooling saves money. [The 10-person calculation and break-even math](../common-funded/human-readable.md#who-takes-on-the-everyday-out-of-pocket-risk)
+
+**The employer can give each employee a fixed contribution.** Employees use their own benefit with the coverage they elect and bear the out-of-pocket cost beyond it. When a higher deductible saves $100 per month in employee premiums and provides $600 more in usable employer reimbursement than the comparison option, the employee can absorb $1,800 in extra annual cost sharing before the higher deductible costs more. With $1,000 in extra cost sharing, they are $800 ahead. With $2,500 extra, they are $700 behind. Compare premiums, expected bills and worst-case exposure in a “with CommonFunds” quote. An employee expecting expensive care or who would have trouble paying a large bill early can choose a lower-deductible option when offered. That election changes coverage for their household. Other employees can stay with the higher-deductible option. Where the choices change who joins the pool, the employer should price the pool for the employees likely to elect it.
+
+Sharing risk has two sides. The same pool that helps pay your bills also means you help pay for the care your coworkers choose to use. If you prefer to keep those spending decisions separate, choose a defined contribution. Each employee gets a set amount and bears their own out-of-pocket risk beyond it.
+
+An HSA contribution for an eligible employee adds portability and lets unused HSA funds stay with the employee. A fixed CommonFunds allowance follows the adopted reimbursement component’s eligibility, availability and unused-balance rules. [IRS guidance on HSAs and compatible coverage](https://www.irs.gov/publications/p969)
 
 ---
 

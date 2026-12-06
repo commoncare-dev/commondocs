@@ -2,6 +2,8 @@
 
 Compare two ways of financing the same care. The result is the premium reduction required to cover the additional cost sharing, the savings at the price offered and the share of modeled years that cost less. Start with the runnable example. Substitute quotes, enrollment or claims as they become available. [Buyer-facing output guide](../AI-instructions.md#quote-output-guide) · [REST and MCP calls](explorer-context.md)
 
+For the choice between pooling a capped reimbursement layer and making a fixed contribution, use [the funding options and 10-person example](../human-readable.md#who-takes-on-the-everyday-out-of-pocket-risk) and [the AI interpretation guide](../AI-instructions.md#explain-pooling-versus-a-fixed-contribution).
+
 ## Run a comparison
 
 Clone the [public repository](https://github.com/commoncare-dev/commondocs), enter `plan-structures/common-funded/analysis`, and use Node.js. The scripts have no additional dependencies.

@@ -6,8 +6,8 @@ schema_version: "1.0"
 source_document: plan-structures/common-funds/human-readable.md
 metadata_document: plan-structures/common-funds/metadata.yaml
 ai_instructions_document: plan-structures/common-funds/AI-instructions.md
-source_commit: d12d40413bd43164c483b4527bddf48695d543e7
-source_sha256: 73fd57d03ac4d9f354c4b56c813693e343cf553193395150b1678b12a03f7b81
+source_commit: c44b88de50c47836805d5a68f779575dd5857519
+source_sha256: c640099979aacb216b4bcf28f0c9e14d1e01697bae8afc7f552afc164ab51d89
 metadata_sha256: ec2da998690975e56cbbb2bd3f6e342a3faf67c8c52304eb46facc31c41c1c61
 ai_instructions_sha256: e70ac6b8de6ae8ab07d3f21fe095485dc5489c15e3635d8500f01f4e9569a49e
 generation_method: deterministic-commonfunds-split-conversion

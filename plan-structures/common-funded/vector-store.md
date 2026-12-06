@@ -6,10 +6,10 @@ schema_version: "1.0"
 source_document: plan-structures/common-funded/human-readable.md
 metadata_document: plan-structures/common-funded/metadata.yaml
 ai_instructions_document: plan-structures/common-funded/AI-instructions.md
-source_commit: 9aa93125fde6d5e69ef5afaa47885d3a09e09227
-source_sha256: ba8478df743b12e108b9b770174fa39ff83b52cf6f721f0cf17081300abac4d4
+source_commit: c44b88de50c47836805d5a68f779575dd5857519
+source_sha256: ecf190487628fd7af666c7f3d637d19ef7c804b4b7e7cd13877712fde37caa15
 metadata_sha256: 42e9788ba0d45035151c510dea94356264b107da8e44622252f830af5db9aac3
-ai_instructions_sha256: 513182cebb4872aefbe7c72d3862648c05f933785d2526d2f976d2b851b85def
+ai_instructions_sha256: 2ab186a6e443df39672dbd1d4141fba1ab283ce7a95e55b81ff0df68632a2b0e
 generation_method: deterministic-markdown-conversion
 canonical_source: false
 source_status: draft
@@ -41,6 +41,18 @@ Start with the computed example if the user has supplied nothing. Use their figu
 | **Expected total savings or loss** | **Offered reduction minus required reduction** |
 
 Read the rows from `accountLayer[].monthlyQuote` using `currentRate`, `proposedRate`, `offeredReduction`, `breakEvenReduction` and `expectedSavings`. Count wins from `totalCost.scenariosCheaper` out of `scenarioCount`. If a percentage helps, divide savings by `currentExpectedTotal` when positive and label it “percent of current total cost.” One family enrollment counts as one employee. Use group dollars when the user asks about their group budget.
+
+### Explain pooling versus a fixed contribution
+
+Start with who pays for eligible out-of-pocket costs and who bears a high-use year. For pooled funding, explain the leverage as the difference between an employer’s budget per employee and the reimbursement each employee can access. For fixed contributions, explain the predictable employer cost, the employee’s remaining exposure and the ownership difference between an HSA and a CommonFunds reimbursement benefit. State the tradeoff directly. Through the shared benefits budget, participants help pay for the care their coworkers choose to use. If the employer or employees prefer to keep those spending decisions separate, point them to a defined contribution.
+
+Use the 10-person illustration for a concept explanation. Assume independent full draws at 20%, $2,000 per draw and a $0 draw otherwise. With an $8,000 annual budget, five or more draws exceed budget (3.28%), exactly four break even against the budget (8.81%) and zero through three are below budget (87.91%). If the budget equals net premium savings and payouts equal the entire increase in cost sharing on the same care, breaking even or losing money has probability 12.09%. State those assumptions with the result. A deductible-hit probability alone establishes neither the probability of a full reimbursement nor the probability of saving money. Use actual quotes and comparable claims for a real decision, including partial claims, household limits, possible correlated use and adverse cash-flow scenarios.
+
+Explain the timing analogy when asked why a small pool can work. An eligible employee can build an HSA reserve from a recurring premium advantage over multiple years, while a pool of 10 or 100 employees combines 10 or 100 person-years in one year. With comparable, independent observations, the same number of person-years gives the same averaging effect in the toy model. A large bill can arrive before the employee has built a reserve. Positive expected savings and enough independent experience support a higher chance of coming out ahead. Use actual plan economics before assigning a multi-year probability and account for recurring household expenses, shared shocks and changes in rates or benefits.
+
+When employees have a choice, explain how each household can select its own best fit, including a lower-deductible plan when available. Compare the costs and cash needed under each option for that household. For the employer projection, rerun the likely or elected mix with each option’s actual premiums, tiers, contributions and reimbursement rules. Test plausible enrollment mixes when elections are unknown and let the modeled result establish the effect on group costs.
+
+For an employee quote, compare annual premium savings plus incremental usable employer funding with the increase in annual cost sharing. Show a low-use and high-use case, maximum exposure and an available alternative when relevant. Count reimbursement only to the extent it can be used under each option. When quoting an HSA contribution, recognize the funded amount as an employee asset and distinguish that value from cash needed for this year’s bills. [Funding choices and worked examples](human-readable.md#who-takes-on-the-everyday-out-of-pocket-risk)
 
 ### Refine the answer
 
@@ -127,6 +139,7 @@ If your own group regularly has far more people exhaust the account, use your cl
 
 - [The design thesis](#the-design-thesis)
 - [How to understand the concept versus reality](#how-to-understand-the-concept-versus-reality)
+- [Who takes on the everyday out-of-pocket risk?](#who-takes-on-the-everyday-out-of-pocket-risk)
 - [Bounded partial self-funding](#bounded-partial-self-funding)
 - [Integrated group-plan HRA](#integrated-group-plan-hra-the-large-account-based-layer)
 - [The participant experience](#the-participant-experience)
@@ -235,6 +248,78 @@ Neither side of the spectrum is the required CommonFunded design. Greater flexib
 
 > [!IMPORTANT]
 > The quote demonstrates claims economics; it does not merge benefit components or override their rules. Final outcomes depend on employee elections, actual claims, the employer's adopted plan documents, and the legal requirements applicable to each component.
+
+---
+
+<!-- record_id: product.commonfunded.who-takes-on-the-everyday-out-of-pocket-risk -->
+## Who takes on the everyday out-of-pocket risk?
+> Retrieval context: CommonFunding — Who takes on the everyday out-of-pocket risk?
+
+CommonFunded can use the premium savings from a higher deductible to pay eligible claims from an employer budget or to give employees a fixed contribution. The choice determines who bears the risk of a high-use year and who benefits when spending is low.
+
+<!-- record_id: product.commonfunded.pool-a-capped-layer-across-the-group -->
+### Pool a capped layer across the group
+> Retrieval context: CommonFunding — Who takes on the everyday out-of-pocket risk? > Pool a capped layer across the group
+
+Suppose an employer covers 10 employees, budgets $8,000 for a year and promises up to $2,000 per employee in eligible reimbursements. A flat $8,000 allocation would give each employee $800. With pooling, every employee can claim up to $2,000 as needed. The plan tracks each claim against that employee’s own limit, and the employer’s budget can absorb several full draws. An individual gets access to more protection because the group budgets for combined use. With fully insured major medical, the carrier still pays according to its policy for covered claims above the applicable cost-sharing limits.
+
+For a simple illustration, give each employee an independent 20% chance of drawing the full $2,000 and an 80% chance of drawing $0. The expected draw count is two, for $4,000 in expected reimbursements. With `K` full draws following a binomial distribution with 10 trials and probability 0.20, the $8,000 budget has three outcomes. [NIST binomial distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm)
+
+#### 0–3
+<!-- record_id: product.commonfunded.who-takes-on-the-everyday-out-of-pocket-risk-pool-a-capped-layer-across-.0-3; record_type: table-row -->
+- Context: CommonFunding — Who takes on the everyday out-of-pocket risk? > Pool a capped layer across the group
+- Full draws: 0–3
+- Reimbursement versus $8,000 budget: Below budget
+- Probability: 87.91%
+
+#### 4
+<!-- record_id: product.commonfunded.who-takes-on-the-everyday-out-of-pocket-risk-pool-a-capped-layer-across-.4; record_type: table-row -->
+- Context: CommonFunding — Who takes on the everyday out-of-pocket risk? > Pool a capped layer across the group
+- Full draws: 4
+- Reimbursement versus $8,000 budget: Exactly on budget
+- Probability: 8.81%
+
+#### 5–10
+<!-- record_id: product.commonfunded.who-takes-on-the-everyday-out-of-pocket-risk-pool-a-capped-layer-across-.5-10; record_type: table-row -->
+- Context: CommonFunding — Who takes on the everyday out-of-pocket risk? > Pool a capped layer across the group
+- Full draws: 5–10
+- Reimbursement versus $8,000 budget: Over budget
+- Probability: 3.28%
+
+
+The group stays within budget **96.72%** of the time in this example. If the $8,000 also equals the net annual premium reduction after incremental administrative costs, and these reimbursements represent the entire increase in cost sharing on the same care, the chance of coming out strictly ahead is **87.91%**. The chance of breaking even or losing money is **12.09%**. A different premium quote, budget or claim distribution changes those odds.
+
+The 20% input represents the chance of a **full draw under the reimbursement terms** in this illustration. A person can incur additional cost sharing without reaching the deductible and can use part of a benefit without exhausting it. A deductible-hit rate alone cannot determine savings or shortfall odds. Model partial claims, household limits and shared shocks where relevant, and stress-test the employer’s ability to pay. If all 10 exhaust the benefit, reimbursements total $20,000. The $8,000 is a planning budget. Employees’ benefits follow the adopted plan terms.
+
+<!-- record_id: product.commonfunded.an-hsa-spreads-costs-over-time-a-pool-spreads-them-across-people -->
+### An HSA spreads costs over time. A pool spreads them across people.
+> Retrieval context: CommonFunding — Who takes on the everyday out-of-pocket risk? > An HSA spreads costs over time. A pool spreads them across people.
+
+An employee who pays a lower premium can put part of the difference into an HSA and build a reserve across years. If that premium advantage consistently exceeds the added cost sharing on average, a decade of savings can make the higher-deductible choice more likely to pay off. A large bill in the first year can still come due before the reserve builds. [IRS guidance on keeping HSA funds](https://www.irs.gov/publications/p969)
+
+A group of 10 gets 10 person-years in one plan year, and a group of 100 gets 100. In the toy model above, give one employee $800 in annual premium savings and the same independent 20% chance of incurring $2,000 in added cost sharing each year. They have a 20% chance of losing money over one year. Over 10 years, they come out ahead if they have three or fewer high-cost years, an **87.91%** chance. That is the same arithmetic as the 10-employee pool over one year when it has $8,000 in net premium savings. A real household can have recurring expenses, coworkers can have costs rise together, and plan prices can change. Pooling reduces variation in the average cost when claims are sufficiently independent. The premium and claims still have to support a saving. [NIST binomial distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm)
+
+<!-- record_id: product.commonfunded.give-employees-a-fixed-contribution -->
+### Give employees a fixed contribution
+> Retrieval context: CommonFunding — Who takes on the everyday out-of-pocket risk? > Give employees a fixed contribution
+
+A fixed allowance or an employer HSA contribution for eligible employees gives the employer a defined funding commitment. The employee chooses among available coverage options and bears the costs beyond their own benefit. A funded HSA is employee-owned and portable. CommonFunds is an account-based benefit experience whose unused amounts follow the applicable reimbursement component’s rules. Pairing it with an HSA requires compatible coverage and reimbursement terms. [CommonFunds HSA compatibility](../common-funds/human-readable.md#hsa-compatibility-is-a-separate-test) · [IRS Publication 969](https://www.irs.gov/publications/p969)
+
+In a “with CommonFunds” quote, compare annual employee premiums plus cost sharing after usable employer funding. If the higher-deductible option costs $100 less per month in employee premiums and adds $600 in employer reimbursement the employee can actually use compared with the other option, its break-even point is $1,800 in additional annual cost sharing. At $1,000 in additional cost sharing it saves $800. At $2,500 it costs $700 more. When both options offer a contribution, count only the difference in usable funding. Employees can also compare their maximum exposure and cash needed before reimbursement. An available lower-deductible plan can be a better fit when expected use or the cost of a bad year outweighs the premium savings.
+
+<!-- record_id: product.commonfunded.let-each-household-choose-the-option-that-fits -->
+### Let each household choose the option that fits
+> Retrieval context: CommonFunding — Who takes on the everyday out-of-pocket risk? > Let each household choose the option that fits
+
+An employee who expects an expensive prescription, recurring treatment or a planned procedure can choose a lower-deductible option when offered and when its premium, network and cost sharing work for their household. The rest of the group can keep the higher-deductible option. This can improve the value of the overall offering because the choice uses what each household already knows about its needs and ability to pay a large bill early.
+
+When elections change who enters the pooled option, reprice the actual or expected enrolled mix. Use each option’s quoted premiums, household tiers, contribution and reimbursement terms. Forecast take-up when elections are unknown and test other mixes. Savings for one household can coexist with higher costs for the employer or a different risk mix in either option.
+
+<!-- record_id: product.commonfunded.why-a-group-might-choose-a-fixed-contribution -->
+### Why a group might choose a fixed contribution
+> Retrieval context: CommonFunding — Who takes on the everyday out-of-pocket risk? > Why a group might choose a fixed contribution
+
+Sharing risk has two sides. The same pool that helps pay your bills also means you help pay for the care your coworkers choose to use. If you prefer to keep those spending decisions separate, choose a defined contribution. Each employee gets a set amount and bears their own out-of-pocket risk beyond it.
 
 ---
 
@@ -1175,11 +1260,13 @@ The structural comparison holds care and prices fixed. To test a purchasing chan
 
 ---
 
-Why “better” has not been enough: learning from HSAs
+<!-- record_id: product.commonfunded.what-commonfunded-learns-from-hsas -->
+## What CommonFunded learns from HSAs
+> Retrieval context: CommonFunding — What CommonFunded learns from HSAs
 
-HSAs have achieved broad adoption and are still badly underused. In the overwhelming majority of computable scenarios, an HSA-qualified design produces a better funding mix than paying additional premium to reduce the deductible—even before accounting for the HSA’s triple-tax advantage, investment growth, portability, and ability to pay for healthcare expenses that insurance handles poorly or not at all.
+An HSA-qualified design can use lower premiums to build a portable reserve for qualified expenses. The value depends on the premium difference, added cost sharing, employer contributions and when bills arrive. An early bill can make the first year hard to finance even when the longer-run comparison favors the higher deductible. A group can spread that timing risk across employees in one year. [Time and pooling example](#an-hsa-spreads-costs-over-time-a-pool-spreads-them-across-people) · [IRS Publication 969](https://www.irs.gov/publications/p969)
 
-If the math is so strong, why has adoption and funding remained weaker than it should be?
+Several factors can affect whether employees choose and fund an HSA.
 
 - **People react defensively to visible cost sharing.** The possibility of paying a claim personally weighs more heavily than premium already disappearing from payroll, even when the lower-deductible plan costs more under every modeled outcome.
 - **The HDHP rules are rigid.** Many first-dollar medical benefits make a participant ineligible to contribute to an HSA, even when those benefits would complement the high-deductible structure effectively.
@@ -1192,7 +1279,7 @@ These are not arguments against HSAs. CommonCare considers the HSA model superb 
 
 <!-- record_id: product.commonfunded.2027-hsa-hdhp-ebhra-and-health-fsa-reference-amounts -->
 ### 2027 HSA, HDHP, EBHRA, and Health FSA reference amounts
-> Retrieval context: CommonFunding — Why cash-pay routine care matters > 2027 HSA, HDHP, EBHRA, and Health FSA reference amounts
+> Retrieval context: CommonFunding — What CommonFunded learns from HSAs > 2027 HSA, HDHP, EBHRA, and Health FSA reference amounts
 
 For calendar year 2027, the HSA contribution limit is \$4,500 for self-only coverage and \$9,000 for family coverage. The general HDHP minimum deductible is \$1,750 self-only and \$3,500 family, and the HDHP out-of-pocket ceiling is \$8,700 self-only and \$17,400 family. Eligible Exchange bronze and catastrophic plans receive separate statutory HSA treatment beginning in 2026. [IRS Revenue Procedure 2026-24](https://www.irs.gov/irb/2026-25_irb#REV-PROC-2026-24)
 
@@ -1200,7 +1287,7 @@ For plan years beginning in 2027, the EBHRA limit is \$2,250 and the Health FSA 
 
 <!-- record_id: product.commonfunded.how-commonfunded-improves-the-implementation -->
 ### How CommonFunded improves the implementation
-> Retrieval context: CommonFunding — Why cash-pay routine care matters > How CommonFunded improves the implementation
+> Retrieval context: CommonFunding — What CommonFunded learns from HSAs > How CommonFunded improves the implementation
 
 1. **The funding is integrated with the coverage.** CommonFunded presents the major medical option and CommonFunds as one plan experience. The participant does not receive a high deductible followed by a vague promise that a separate account makes it better; the effective cost-sharing position is calculated and displayed directly.
 2. **Experience gains remain with the employer.** CommonFunds availability is a reimbursement promise, not a portable employee-owned asset. Amounts not paid as valid claims remain employer property, and unused availability may expire according to the plan terms.
