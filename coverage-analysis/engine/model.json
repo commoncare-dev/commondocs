@@ -1,0 +1,214 @@
+{
+  "version": 3,
+  "months": 12,
+  "years": 100,
+  "seed": 27,
+  "sampling": {
+    "algorithm": "linear-congruential",
+    "multiplier": 1664525,
+    "increment": 1013904223,
+    "modulus": 4294967296,
+    "drawOrder": "For each year and each member in supplied order, draw the bill fraction, then the spend multiplier selector. After the last member, draw the event count selector. Draw the first event share only when there is more than one event.",
+    "ageBandRule": "Use the first ceiling greater than or equal to the member age, or the last ceiling if none match.",
+    "rounding": "Round each member bill and the annual total to two decimals. At an exact positive half cent round up.",
+    "eventRule": "Choose one, two, or three events using the two probability thresholds. Multiply by the larger of one and half the household size and round up. Split the remaining share equally across later events."
+  },
+  "risk": 3,
+  "riskMultipliers": {
+    "3": 0.65
+  },
+  "annualSpendByAge": {
+    "18": 3750,
+    "34": 5825,
+    "44": 9800,
+    "54": 10122,
+    "64": 12632,
+    "120": 13921
+  },
+  "maxSpendPerPerson": 200000,
+  "spendScale": 0.85,
+  "spendMultipliers": [
+    [
+      0.011,
+      70
+    ],
+    [
+      0.051,
+      10
+    ],
+    [
+      0.11,
+      8
+    ],
+    [
+      0.2,
+      3
+    ],
+    [
+      0.3,
+      2
+    ],
+    [
+      0.5,
+      1
+    ],
+    [
+      0.6,
+      0.3333333333333333
+    ],
+    [
+      0.7,
+      0.2
+    ],
+    [
+      1,
+      0.1
+    ]
+  ],
+  "eventProbabilities": [
+    0.62,
+    0.92
+  ],
+  "serviceCopays": {
+    "categoryAliases": {
+      "primary_care_visit": "primary_care",
+      "specialist_visit": "specialist",
+      "emergency_room": "emergency",
+      "emergency_room_care": "emergency",
+      "childbirth_delivery": "maternity",
+      "prenatal_care": "prenatal_and_postnatal_care"
+    },
+    "allowedCeilings": {
+      "primary_care": 200,
+      "specialist": 350,
+      "urgent_care": 300,
+      "emergency": 3000,
+      "inpatient_facility": 10000,
+      "maternity": 10000,
+      "prenatal_and_postnatal_care": 250
+    },
+    "other": {
+      "weight": 0.03,
+      "allowedCeiling": 250
+    },
+    "ageBands": [
+      {
+        "through": 14,
+        "weights": {
+          "primary_care": 0.25,
+          "specialist": 0.07,
+          "urgent_care": 0.12,
+          "emergency": 0.1,
+          "inpatient_facility": 0.02
+        }
+      },
+      {
+        "through": 19,
+        "weights": {
+          "primary_care": 0.25,
+          "specialist": 0.07,
+          "urgent_care": 0.12,
+          "emergency": 0.1,
+          "inpatient_facility": 0.02,
+          "maternity": 0.005,
+          "prenatal_and_postnatal_care": 0.01
+        }
+      },
+      {
+        "through": 34,
+        "weights": {
+          "primary_care": 0.25,
+          "specialist": 0.1,
+          "urgent_care": 0.12,
+          "emergency": 0.1,
+          "inpatient_facility": 0.03,
+          "maternity": 0.025,
+          "prenatal_and_postnatal_care": 0.05
+        }
+      },
+      {
+        "through": 44,
+        "weights": {
+          "primary_care": 0.3,
+          "specialist": 0.13,
+          "urgent_care": 0.1,
+          "emergency": 0.1,
+          "inpatient_facility": 0.04,
+          "maternity": 0.015,
+          "prenatal_and_postnatal_care": 0.03
+        }
+      },
+      {
+        "through": 49,
+        "weights": {
+          "primary_care": 0.3,
+          "specialist": 0.15,
+          "urgent_care": 0.1,
+          "emergency": 0.1,
+          "inpatient_facility": 0.05,
+          "maternity": 0.001,
+          "prenatal_and_postnatal_care": 0.003
+        }
+      },
+      {
+        "through": 64,
+        "weights": {
+          "primary_care": 0.35,
+          "specialist": 0.18,
+          "urgent_care": 0.09,
+          "emergency": 0.12,
+          "inpatient_facility": 0.06
+        }
+      },
+      {
+        "through": 120,
+        "weights": {
+          "primary_care": 0.35,
+          "specialist": 0.2,
+          "urgent_care": 0.08,
+          "emergency": 0.15,
+          "inpatient_facility": 0.09
+        }
+      }
+    ]
+  },
+  "scenario": {
+    "defaultBills": 1000,
+    "maxBills": 2000000,
+    "defaultEvents": 1,
+    "maxEvents": 20
+  },
+  "spendBands": [
+    1000,
+    5000,
+    10000,
+    20000,
+    50000,
+    100000
+  ],
+  "distributionPercentiles": [
+    50,
+    20,
+    10,
+    5,
+    1
+  ],
+  "types": [
+    {
+      "id": "aca",
+      "label": "Health insurance (ACA compliant)"
+    },
+    {
+      "id": "mm",
+      "label": "Other major medical"
+    },
+    {
+      "id": "hs",
+      "label": "Health sharing"
+    },
+    {
+      "id": "eb",
+      "label": "Excepted benefits"
+    }
+  ]
+}

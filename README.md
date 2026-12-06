@@ -164,7 +164,7 @@ This creates an alternative to opaque arrangements funded by commissions and fee
 CommonCare is designed to support self-service. We also recognize that most people do not want to administer a health plan by themselves. An open system lets trusted professionals help without requiring the plan to surrender ownership or visibility.
 
 > [!IMPORTANT]
-> These arrangements are always transparent and a-la-carte.  **We never accept or pay commissions from or to anyone - EVER.**
+> CommonCare charges disclosed fees for its services. **We never accept or pay commissions or kickbacks.** This applies to every plan option, carrier, provider, sharing organization, broker, or other party. We turn down compensation tied to referrals, placement, or enrollment.
 
 ## 📚 The purpose of this documentation
 
@@ -224,6 +224,8 @@ Documents use stable identifiers, consistent metadata, explicit relationships, a
 The Markdown files in this repository are the canonical source. Websites, indexes, AI retrieval artifacts, and other formats should be generated from them.
 
 The [group health plan notices guide](guides/compliance/notices/human-readable.md) includes a roster-based notice generator and reusable agency model notices. The [compliance testing guide](guides/compliance/tests/human-readable.md) includes a census-based checker for cafeteria plans and other recurring plan tests.
+
+The [coverage analysis toolkit](coverage-analysis/README.md) runs the Marketplace Shops household cost model on supplied terms. It includes an interpretation guide for comparing insurance, medical cost sharing, and direct payment.
 
 ## 🙌 Contributing
 

@@ -86,9 +86,9 @@ Private alternatives are most likely to deserve serious consideration when a par
 - Finds the employer option unusually expensive relative to expected value; or
 - Has a specific alternative whose rules and performance fit the household better.
 
-They may be a poor fit when a participant needs guaranteed access to expensive ongoing treatment, depends on a particular protected benefit, cannot absorb payment uncertainty, or simply prefers the regulatory and contractual guarantees of insurance.
+They may be a poor fit when a participant needs expensive ongoing treatment that an insurance policy covers under its applicable terms, depends on a particular protected benefit, cannot absorb payment uncertainty, or values enforceable coverage rights and independent review. Verify access to the actual treatment, including network and authorization rules. [How payment and recourse work in practice](../../coverage-analysis/AI-instructions.md#what-enforceable-coverage-means-in-practice)
 
-This is why CommonCare analyzes rather than sells products. CommonCare never takes product commissions.
+CommonCare compares options and charges disclosed fees for its services. It never accepts or pays commissions or kickbacks from or to any party. [CommonCare’s compensation policy](../../README.md#3--a-pluggable-ecosystem-of-specialists)
 
 ---
 

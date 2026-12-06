@@ -1,0 +1,39 @@
+{
+  "ages": [40],
+  "options": [
+    {
+      "id": "marketplace",
+      "name": "Example Marketplace insurance",
+      "source": "healthsherpa",
+      "type": "aca",
+      "monthlyPremium": 480,
+      "monthlyPremiumWithTaxCredits": 310,
+      "costSharing": {
+        "individualDeductible": 4000,
+        "individualMax": 8500,
+        "coinsurance": 0.25
+      },
+      "details": {
+        "benefits": [
+          { "label": "primary care", "value": "$35 copay; deductible does not apply" }
+        ]
+      }
+    },
+    {
+      "id": "sharing",
+      "name": "Example medical cost sharing",
+      "source": "private",
+      "type": "hs",
+      "monthlyPremium": 210,
+      "costSharing": {
+        "individualDeductible": 2500,
+        "individualMax": 2500,
+        "coinsurance": 0,
+        "perEvent": true,
+        "individualCap": 75000
+      }
+    }
+  ],
+  "scenario": { "bills": 150000, "events": 2 },
+  "exclusionScenario": { "optionKey": "private:sharing", "excludedPercent": 25 }
+}
