@@ -1,8 +1,8 @@
 # Coverage analysis
 
-We built this tool to help people make a real financial decision about health coverage. It gives households a fair, realistic comparison of insurance, medical cost sharing, and direct payment. The aim is to help people choose an option they can afford that meets their care needs and leaves them with financial risk they can absorb.
+A premium is the price of transferring risk. Use this tool to compare what insurance, medical cost sharing, and direct pay cost a household, what each option will pay under its terms, and what the household would still owe in a bad year.
 
-Every model simplifies. We give each option the same synthetic bills and prices so people can see what the financing terms change. We publish the assumptions, show what changes in expensive years, and run [checks you can reproduce](analysis.test.mjs). The model has passed the checks we’ve run on it, including applying the same bills across options and showing when a payout cap shifts costs back to the household. Those checks establish how the model behaves under stated assumptions. A particular household’s future bills and payment outcomes remain uncertain.
+We give each option the same synthetic bills and prices to isolate the effect of its payment terms. We publish the assumptions and run [checks you can reproduce](analysis.test.mjs), including cases where a payout cap shifts costs back to the household. A household’s actual bills, prices, and payment outcomes depend on its circumstances.
 
 Those modeling choices are why we take financial independence seriously. CommonCare never accepts or pays commissions or kickbacks and turns down compensation tied to referrals, placement, or enrollment. We charge disclosed fees for software and administration. [CommonCare’s compensation policy](../README.md#3--a-pluggable-ecosystem-of-specialists)
 
