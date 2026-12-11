@@ -22,9 +22,9 @@ CommonCare never accepts or pays commissions or kickbacks. We turn down compensa
 
 ## What the simulation measures
 
-CommonCare used published Kaiser and AHRQ expenditure data to set the original spending targets. The exact source editions and parameter derivation remain undocumented. The generator uses 100 seeded test years and retains small bills to show how payment rules work in low-spend years. That choice affects how often the sample shows little or no spending. [Model scope and provenance](README.md#model-scope-and-provenance)
+The generator uses survey-weighted 2024 MEPS healthcare expenditures across all payers. It uses 500 age-specific scenarios, including zero-spending years. For ages 18–64 the calibration uses employed adults. Each scenario represents an alternative outcome for one year at the household’s supplied ages. [Model scope and provenance](README.md#model-scope-and-provenance)
 
-The base run calculates payment under each option’s terms for eligible bills. Verify actual prices, networks, billing codes, authorization, and eligibility for the household’s care. Check how appeals and delays could affect what the household pays and when. The unscaled sample caps generated bills at $200,000 per person-year to limit the influence of extreme values. For larger cases, use an applicable allowed amount, documented cash price, or actual settlement.
+The base run calculates payment under each option’s terms for eligible bills. Verify actual prices, networks, billing codes, authorization, and eligibility for the household’s care. Check how appeals and delays could affect what the household pays and when. The default scenarios use group averages from the spending distribution, including in the high-spending tail. For a specific large bill scenario, use an applicable allowed amount, documented cash price, or actual settlement.
 
 ### What hospitals bill and what clears payment
 
@@ -34,27 +34,27 @@ In 2022 disclosures from 2,379 hospitals for 70 shoppable services, cash prices 
 
 ## What the example shows
 
-The [illustrative request](example.json) uses gross prices, seed 27, and 100 simulated years for one 40-year-old. Amounts are total household cost in dollars.
+The [illustrative request](example.json) uses gross prices, seed 27, and 500 one-year scenarios for one 40-year-old. Amounts are total household cost in dollars.
 
 | Option | Average sampled year | $150,000 in bills, two events |
 | --- | ---: | ---: |
-| Direct pay at the modeled prices | $3,754 | $150,000 |
-| Medical cost sharing | $4,226 | $77,520 |
-| Marketplace insurance | $7,951 | $14,260 |
+| Direct pay at the modeled prices | $6,126 | $150,000 |
+| Medical cost sharing | $4,880 | $77,520 |
+| Marketplace insurance | $7,995 | $14,260 |
 
-The $5,760 annual premium exceeded the modeled insurer payment in 92 of these 100 draws. The insurer paid about $20,148 on average in the five highest-bill draws. Years with small payouts help fund years with large payouts. Premium minus claims measures the household’s net contribution to the pool before expenses. Assess insurer profit from pool-wide premiums, claims, expenses, and adjustments. In AHRQ survey data, the highest-spending 5% of people accounted for 49.7% of U.S. civilian noninstitutionalized healthcare expenditures in 2022. [AHRQ spending concentration](https://meps.ahrq.gov/data_files/publications/st560/stat560.shtml) · [CMS medical loss ratio](https://www.cms.gov/marketplace/resources/data/medical-loss-ratio-data-systems-resources)
+The $5,760 annual premium exceeded the modeled insurer payment in 442 of the 500 scenarios. The insurer paid about $58,666 on average in the 25 highest-bill scenarios. Years with small payouts help fund years with large payouts. Premium minus claims measures the household’s net contribution to the pool before expenses. Assess insurer profit from pool-wide premiums, claims, expenses, and adjustments. In AHRQ survey data, the highest-spending 5% of people accounted for 49.7% of U.S. civilian noninstitutionalized healthcare expenditures in 2022. [AHRQ spending concentration](https://meps.ahrq.gov/data_files/publications/st560/stat560.shtml) · [CMS medical loss ratio](https://www.cms.gov/marketplace/resources/data/medical-loss-ratio-data-systems-resources)
 
 ## When catastrophic claims overwhelm premiums
 
-Use the same hypothetical insurance terms for 100,000 single-member years at $5,760 each. That is **$576 million of gross premium**. Ordinary years average $1,562.73 in modeled insurer payments. Replace 500 ordinary years with 500 catastrophic years and hold the premium fixed. In a $1 million year of eligible bills at the modeled prices, the household pays $8,500 toward care and the insurer pays $991,500.
+Use the same hypothetical insurance terms for 100,000 single-member years at $5,760 each. That is **$576 million of gross premium**. Ordinary years average $3,890.78 in modeled insurer payments. Replace 500 ordinary years with 500 catastrophic years and hold the premium fixed. In a $1 million year of eligible bills at the modeled prices, the household pays $8,500 toward care and the insurer pays $991,500.
 
 | Eligible bills per catastrophic year | Pool claims with 500 catastrophic years | Premium less claims | First count where claims exceed premium |
 | --- | ---: | ---: | ---: |
-| $200,000 | $251.24M | $324.76M | 2,210 |
-| $500,000 | $401.24M | $174.76M | 857 |
-| $1,000,000 | $651.24M | −$75.24M | 424 |
+| $200,000 | $482.88M | $93.12M | 997 |
+| $500,000 | $632.88M | −$56.88M | 384 |
+| $1,000,000 | $882.88M | −$306.88M | 190 |
 
-With $1 million in eligible bills per catastrophic year, modeled claims first exceed premium at **424 catastrophic years per 100,000 member-years**. The balance excludes administrative costs, reinsurance, risk adjustment, and repricing. Million-dollar claims occur in employer plans. To estimate their frequency in a specific pool, use comparable claims and enrollment data. [Sun Life employer stop-loss claims analysis](https://www.sunlife.com/en/newsroom/news-releases/announcement/cancer-still-tops-high-cost-health-claims-but-muscle-and-orthopedic-conditions-are-making-surprise-surge-sun-life-report/123968/)
+With $1 million in eligible bills per catastrophic year, modeled claims first exceed premium at **190 catastrophic years per 100,000 member-years**. The balance excludes administrative costs, reinsurance, risk adjustment, and repricing. Million-dollar claims occur in employer plans. To estimate their frequency in a specific pool, use comparable claims and enrollment data. [Sun Life employer stop-loss claims analysis](https://www.sunlife.com/en/newsroom/news-releases/announcement/cancer-still-tops-high-cost-health-claims-but-muscle-and-orthopedic-conditions-are-making-surprise-surge-sun-life-report/123968/)
 
 To reproduce, run the [pool stress command](README.md#stress-test-the-pool) or use the public engine’s one-year scenario at the three bill amounts. Subtract the annual premium from the all-in scenario cost to get the household’s medical payment. Subtract that from the eligible bills to get the option’s payment in a catastrophic year. With 500 catastrophic years, weight the default mean insurer payment by 99,500 and the catastrophic payment by 500, then add the two.
 
@@ -62,7 +62,7 @@ To reproduce, run the [pool stress command](README.md#stress-test-the-pool) or u
 
 In **Q3 2026**, UnitedHealth Group’s UnitedHealthcare segment reported **$2.8 billion in operating earnings** and a **3.3% operating margin**. Health insurers filing with the NAIC reported **$25.1 billion in underwriting gains** and **$27.7 billion in net income** in the **first half of 2026**. In **full-year 2025**, those filings showed an **$8.1 billion underwriting loss** and **$6.0 billion in net earnings**. Investment income helped offset the underwriting loss. [UnitedHealthcare Q3 2026 earnings, p. 4](https://www.sec.gov/Archives/edgar/data/731766/000073176626000255/earningsrelease3q26unh.htm) · [NAIC midyear 2026](https://content.naic.org/sites/default/files/health-2026-mid-year-industry-report.pdf) · [NAIC full-year 2025](https://content.naic.org/sites/default/files/2025-annual-health-industry-commentary.pdf)
 
-Check any claim that million-dollar bills make a market unprofitable against its paid claims per member-year, premiums, expenses, and financial results. To assess the $200,000 cap itself, use comparable paid or allowed claim amounts.
+Check any claim that million-dollar bills make a market unprofitable against its paid claims per member-year, premiums, expenses, and financial results. Use comparable paid or allowed claim amounts to estimate how frequently specific catastrophic bills occur.
 
 ## Start with the household's decision
 

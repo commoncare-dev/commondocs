@@ -3,7 +3,7 @@ import { adjudicateHousehold } from '../../plan-structures/common-funded/analysi
 
 const sum = numbers => numbers.reduce((total, number) => total + number, 0);
 const cents = dollars => Math.round(dollars * 100) / 100;
-const ageBands = Object.entries(model.annualSpendByAge).map(([age, spend]) => [Number(age), spend]);
+const ageBands = Object.entries(model.spendCalibration.amountsByAge).map(([age, amounts]) => [Number(age), amounts]);
 const fixedMedicalCopay = /^\$((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)\s+copay(?:ment)?(?:\s*\/\s*visit)?(?:\s*(after deductible|;\s*deductible does not apply))?\.?$/i;
 const planOrder = (a, b) => a.option.name.localeCompare(b.option.name) || a.key.localeCompare(b.key);
 export const shopOptionKey = option => `${option.source}:${option.id}`;
@@ -29,26 +29,51 @@ export function filterShopOptions(options, filters) {
   });
 }
 
-function simulateYears(ages, initialSeed = model.seed) {
+function simulateYears(ages, initialSeed = model.seed, targetAnnualBills) {
   let seed = initialSeed;
   const { multiplier, increment, modulus } = model.sampling;
   const random = () => {
     seed = (seed * multiplier + increment) % modulus;
     return seed / modulus;
   };
-  return Array.from({ length: model.years }, () => {
-    const bills = ages.map(age => {
-      const spend = (ageBands.find(([limit]) => age <= limit) ?? ageBands.at(-1))[1];
-      const fraction = random(), draw = random();
-      const multiplier = model.spendMultipliers.find(([cutoff]) => draw < cutoff)[1];
-      return cents(Math.min(model.maxSpendPerPerson, spend * model.riskMultipliers[model.risk] * model.spendScale * fraction * multiplier));
-    });
+  const memberSamples = ages.map(age => {
+    const [, amounts] = ageBands.find(([limit]) => age <= limit) ?? ageBands.at(-1);
+    const shuffled = [...amounts];
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(random() * (index + 1));
+      [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
+    }
+    return shuffled;
+  });
+  const years = Array.from({ length: model.years }, (_, index) => {
+    const bills = memberSamples.map(amounts => amounts[index]);
     const draw = random();
     const count = draw < model.eventProbabilities[0] ? 1 : draw < model.eventProbabilities[1] ? 2 : 3;
     const eventCount = Math.ceil(count * Math.max(1, ages.length / 2));
     const first = eventCount > 1 ? random() : 1;
     const proportions = [first, ...Array(eventCount - 1).fill(eventCount > 1 ? (1 - first) / (eventCount - 1) : 0)];
     return { bills, proportions, total: cents(sum(bills)) };
+  });
+  if (targetAnnualBills == null) return years;
+  if (!Number.isInteger(targetAnnualBills) || targetAnnualBills < 0 || targetAnnualBills > model.scenario.maxBills) {
+    throw new RangeError('Invalid average annual medical-bill target');
+  }
+
+  const originalTotal = Math.round(sum(years.map(year => year.total)) * 100);
+  if (!originalTotal) return years;
+  const targetTotal = targetAnnualBills * years.length * 100;
+  let originalSoFar = 0;
+  let allocatedSoFar = 0;
+  return years.map(year => {
+    // Round the running allocation so the last sample lands on the exact target total.
+    const bills = year.bills.map(bill => {
+      originalSoFar += Math.round(bill * 100);
+      const allocated = Math.round(originalSoFar / originalTotal * targetTotal);
+      const scaledBill = (allocated - allocatedSoFar) / 100;
+      allocatedSoFar = allocated;
+      return scaledBill;
+    });
+    return { ...year, bills, total: cents(sum(bills)) };
   });
 }
 
@@ -167,10 +192,11 @@ export function compareShopDeductibles(first, second) {
   };
 }
 
-export function projectShopExclusions(option, ages, excludedPercent, simulationSeed = model.seed) {
+/** @param {number} [targetAnnualBills] */
+export function projectShopExclusions(option, ages, excludedPercent, simulationSeed = model.seed, targetAnnualBills) {
   const terms = option?.costSharing;
   if (!completeTerms(terms, ages.length > 1) || !Number.isInteger(excludedPercent) || excludedPercent < 0 || excludedPercent > 100) return;
-  const years = simulateYears(ages, simulationSeed);
+  const years = simulateYears(ages, simulationSeed, targetAnnualBills);
   const copays = serviceCopays(option, ages);
   const annualPremium = cents(option.monthlyPremium * model.months);
   const totalBills = sum(years.map(year => year.total));
@@ -191,8 +217,9 @@ export function projectShopExclusions(option, ages, excludedPercent, simulationS
   };
 }
 
-export function projectShopCosts(options, ages, simulationSeed = model.seed) {
-  const years = simulateYears(ages, simulationSeed);
+/** @param {number} [targetAnnualBills] */
+export function projectShopCosts(options, ages, simulationSeed = model.seed, targetAnnualBills) {
+  const years = simulateYears(ages, simulationSeed, targetAnnualBills);
   const totalBills = sum(years.map(year => year.total));
   const bands = new Map([...model.spendBands, Infinity].map(upper => [upper, []]));
   years.forEach((year, index) => {

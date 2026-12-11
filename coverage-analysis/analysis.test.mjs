@@ -10,18 +10,20 @@ const example = JSON.parse(readFileSync(exampleUrl, 'utf8'));
 
 test('example preserves the Shop projections and exposes the payout cap in a larger bill scenario', () => {
   const report = analyzeCoverage(example);
-  assert.equal(report.years, 100);
+  assert.equal(report.years, 500);
+  assert.equal(report.averageUninsured, 6125.76);
+  assert.equal(report.annualBills.filter(bill => bill === 0).length, 94);
   assert.equal(report.annualBills.length, report.years);
   assert.equal(report.bands.at(-1).upper, null);
-  assert.equal(report.bands.reduce((total, { count }) => total + count, 0), 100);
+  assert.equal(report.bands.reduce((total, { count }) => total + count, 0), report.years);
 
   const [insurance, sharing] = report.plans;
-  assert.equal(insurance.average, 7951.20);
-  assert.equal(sharing.average, 4226.06);
-  assert.equal(sharing.p95AnnualCost, 7520);
+  assert.equal(insurance.average, 7994.98);
+  assert.equal(sharing.average, 4880.29);
+  assert.equal(sharing.p95AnnualCost, 7199.59);
   assert.equal(insurance.scenario, 14260);
   assert.equal(sharing.scenario, 77520);
-  assert.equal(report.exclusionScenario.averageAnnualCost, 4958.74);
+  assert.equal(report.exclusionScenario.averageAnnualCost, 5855.01);
 
   const averageReport = analyzeCoverage({ ...example, scenario: undefined });
   assert.deepEqual(averageReport.plans.map(({ key }) => key), [sharing.key, insurance.key]);
@@ -41,7 +43,7 @@ test('a changed seed is shared across options and the no-payment stress test', (
   assert.equal(insurance.pricingBasis, 'quoted-after-tax-credits');
   assert.equal(sharing.pricingBasis, 'gross');
   assert.equal(report.exclusionScenario.averageHouseholdPaid, report.averageUninsured);
-  assert.equal(report.exclusionScenario.highestAnnualCost, report.worstUninsured + sharing.annualPremium);
+  assert.equal(report.exclusionScenario.highestAnnualCost, Math.round((report.worstUninsured + sharing.annualPremium) * 100) / 100);
 });
 
 test('household terms and a fixed bill amount distinguish embedded and aggregate deductibles', () => {
@@ -98,10 +100,10 @@ test('million-dollar years can take pooled claims above gross premium at fixed e
   const report = JSON.parse(result.stdout);
   assert.equal(report.poolPremium, 576_000_000);
   const [cap, , million] = report.cases;
-  assert.equal(cap.outcomes.find(row => row.catastrophicMemberYears === 500).premiumsLessPlanPayments, 324_758_365);
+  assert.equal(cap.outcomes.find(row => row.catastrophicMemberYears === 500).premiumsLessPlanPayments, 93_117_390);
   assert.equal(million.planPaymentPerCatastrophicYear, 991_500);
-  assert.equal(million.minimumCasesWithClaimsAbovePremium, 424);
-  assert.ok(million.outcomes.find(row => row.catastrophicMemberYears === 423).premiumsLessPlanPayments > 0);
-  assert.ok(million.outcomes.find(row => row.catastrophicMemberYears === 424).premiumsLessPlanPayments < 0);
-  assert.equal(million.outcomes.find(row => row.catastrophicMemberYears === 500).premiumsLessPlanPayments, -75_241_635);
+  assert.equal(million.minimumCasesWithClaimsAbovePremium, 190);
+  assert.ok(million.outcomes.find(row => row.catastrophicMemberYears === 189).premiumsLessPlanPayments > 0);
+  assert.ok(million.outcomes.find(row => row.catastrophicMemberYears === 190).premiumsLessPlanPayments < 0);
+  assert.equal(million.outcomes.find(row => row.catastrophicMemberYears === 500).premiumsLessPlanPayments, -306_882_610);
 });
