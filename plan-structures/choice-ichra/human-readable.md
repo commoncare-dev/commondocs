@@ -30,6 +30,7 @@ The result is genuine participant choice without abandoning employer sponsorship
 - [How CommonCare ranks plans](#how-commoncare-ranks-plans)
 - [What the ranking does—and does not—decide](#what-the-ranking-doesand-does-notdecide)
 - [The CHOICE funding architecture](#the-choice-funding-architecture)
+- [Adding a dependent without giving up flex](#adding-a-dependent-without-giving-up-flex)
 - [How ICHRA contribution amounts may vary](#how-ichra-contribution-amounts-may-vary)
 - [Why CommonCare generally minimizes the ICHRA amount](#why-commoncare-generally-minimizes-the-ichra-amount)
 - [Flex credits and health-flex credits](#flex-credits-and-health-flex-credits)
@@ -147,18 +148,34 @@ A sponsor can design CHOICE around one employer allowance with two mutually excl
 | Employee decision and evidence | Funding |
 |---|---|
 | Accepts CHOICE and substantiates qualifying individual insurance or Medicare for the covered people and period | Direct the adopted employer allowance to the ICHRA first. Reimburse eligible premiums up to the adopted amount. Any remaining ICHRA balance may reimburse nonpremium expenses only when the plan permits. |
-| Validly opts out and substantiates the other coverage required by a separately adopted cafeteria-plan benefit | The cafeteria plan may offer a flex or health-flex credit up to the corresponding allowance, subject to that benefit’s own terms, eligibility and limits. ICHRA reimbursements are unavailable for the opted-out period. |
-| Decision or required evidence is pending | Keep funding pending for the affected path until the decision and evidence are recorded. |
+| Declines the offered ICHRA or makes no election, and meets any separate fallback requirements | The cafeteria plan may offer a flex or health-flex credit up to the corresponding allowance, subject to that benefit’s own terms, eligibility and limits. ICHRA reimbursements are unavailable for the opted-out period. |
+| Required coverage evidence is missing | Hold only the benefit that requires that evidence. An unanswered ICHRA offer alone does not delay fallback. |
 
 A participant who already has qualifying individual coverage or Medicare may use it to substantiate ICHRA participation, even if it was purchased outside CommonCare. A spouse’s group plan can satisfy a fallback condition if the sponsor’s adopted terms allow it. It cannot substantiate ICHRA integration. A coverage declaration can count for ICHRA only when it meets the plan’s substantiation procedures. Collect the election and the applicable evidence separately. [45 CFR §146.123(c)](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-146/subpart-B/section-146.123)
 
 Treat the fallback as a separate adopted benefit. Apply its own coverage conditions, cashability and permitted-use rules, and review its treatment for affordability and premium tax credits before adopting it. The employee’s opt-out changes access, while the amount of the ICHRA offer remains the amount established under its governing terms. Use one branch for each employee and period, with separate ledgers and no duplicate allocation. An ICHRA offer also rules out EBHRA for that employee, including after opt-out. [Federal HRA final rules](https://www.irs.gov/irb/2019-28_IRB) · [IRS Publication 974](https://www.irs.gov/publications/p974)
 
-In CommonCare, use **Allowance available only if opted out of** on the separate fallback and select the ICHRA coverage. The participant needs a recorded opt-out from that offer. An unanswered election or a waiver that conflicts with a recorded election or qualifying coverage affirmation does not open the fallback. Use **Cashable only if opted out of** when the benefit credit is otherwise available and the opt-out governs only the cash portion. Any qualified-benefit minimum for cash still applies. Record any other coverage evidence required by the adopted terms separately.
+In CommonCare, use **Allowance available only if opted out of** on the separate fallback and select the ICHRA coverage. For each period, CommonCare counts an employee who makes no election for the offered ICHRA as opted out, even while enrollment is open. No explicit waiver is required. If the employee later elects to participate in that ICHRA, recalculate eligibility and close the opt-out fallback for that period. Use **Cashable only if opted out of** when the benefit credit is otherwise available and the opt-out governs only the cash portion. Any qualified-benefit minimum for cash still applies. Record any other coverage evidence required by the adopted terms separately.
 
 An employee who accepts a $500 ICHRA and submits a $300 covered premium claim still has $200 in the ICHRA. The plan can reimburse an eligible dental premium or other eligible expense from that balance if the adopted terms cover it. Keep a separate health-flex benefit independent of ICHRA utilization. An offer of more flex as the employee leaves more of the ICHRA unused can be treated as a linked right to another benefit, even if the flex is noncashable and documented separately. [IRS Notice 2002-45](https://www.irs.gov/pub/irs-drop/n-02-45.pdf) · [Revenue Ruling 2005-24](https://www.irs.gov/pub/irs-drop/rr-05-24.pdf)
 
 This gives the employer a way to make a meaningful ICHRA offer where Marketplace plans are a better fit. An ICHRA can reimburse eligible Marketplace premiums when the employee participates and substantiates coverage. Section 125 cannot pay the unreimbursed portion of a Marketplace QHP premium. An employee who opts out may qualify for PTC only if the ICHRA is unaffordable and the other PTC requirements are met. [Federal HRA final rules](https://www.irs.gov/irb/2019-28_IRB) · [IRS premium tax credit Q&A](https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit)
+
+### Adding a dependent without giving up flex
+
+**CommonCare design rule.** An employee must not have to give up cashable compensation to increase the ICHRA maximum. The employer can fund a higher family tier with additional employer dollars. Declining that tier creates no right to the difference.
+
+Consider the same employee adding one child, with all other facts held constant. These are monthly amounts offered before claims.
+
+| Employer design | Employee only | Employee and child | CommonCare treatment |
+| --- | --- | --- | --- |
+| Employer pays more for a covered child | $500 ICHRA | $800 ICHRA | Allow the family increase under the adopted schedule. |
+| Independent flex alongside ICHRA | $500 ICHRA and $200 flex | $800 ICHRA and $200 flex | Preserve the separate $200 credit under its own terms. |
+| Employee trades cashable flex for ICHRA | $500 ICHRA and $300 cashable flex | $800 ICHRA and no flex | Exclude this design, even if both tiers were set in advance. |
+
+Count each qualifying person once across policies. The employee must participate for initial dependent enrollment. A child can have a separate qualifying policy. A second policy for the same people does not increase the tier. A confirmed zero premium does not constitute a waiver. If the employee keeps the ICHRA and leaves a child off, the employee is still participating and the full-waiver fallback stays closed.
+
+The [federal family-tier example](https://www.law.cornell.edu/cfr/text/26/54.9802-4#c_3_vii_C) addresses the same-terms requirement. It does not approve an exchange of cashable compensation for HRA funding. [IRS Notice 2002-45, Parts II and IV](https://www.irs.gov/pub/irs-drop/n-02-45.pdf) explains the linked-benefit and salary-reduction risks. CommonCare applies the conservative design rule above. Have benefits counsel review any full-waiver incentive, including its affordability effects, before adoption. See the [allowance design check](../../guides/employer-allowance/human-readable.md#check-whether-family-funding-depends-on-giving-up-flex).
 
 ### Document terms
 

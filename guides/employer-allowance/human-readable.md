@@ -65,6 +65,17 @@ For an insured voluntary program relying on the ERISA safe harbor, verify no emp
 
 **Separate ICHRA and health-flex dollars.** The CHOICE design example describes subtracting a separately qualifying health-flex amount from the ICHRA baseline where the participant can use it for eligible unreimbursed off-Exchange MEC. This combines the general cafeteria rule with the special ICHRA rule. Treat that second subtraction as an interpretive scenario requiring authority and reviewer approval for the intended use. The Form 1095-C instructions generally describe the ICHRA amount as LCSP minus ICHRA funding. Preserve and show the regulatory baseline and any approved alternative separately. [CHOICE / ICHRA, “The operative affordability rule”](../../plan-structures/choice-ichra/human-readable.md) · [26 CFR §1.36B-2(c)(3)(v)(A)(6), (c)(5)](https://www.ecfr.gov/current/title-26/section-1.36B-2) · [IRS Instructions for Forms 1094-C and 1095-C, Line 15](https://www.irs.gov/instructions/i109495c)
 
+### Check whether family funding depends on giving up flex
+
+**Compare the employee’s rights before any claims.** Hold the class, age, pay, eligible household and period constant. Change only which eligible dependents participate in the ICHRA. Compare the employer-funded ICHRA maximum, independent flex credit and amount the employee could elect as taxable pay.
+
+1. **Price the ICHRA tier.** Count distinct covered people, including those on separate qualifying policies. The employer may add funding for covered dependents under a consistent class schedule. Apply the adopted maximum once and track actual reimbursements separately.
+2. **Check the source of the increase.** CommonCare excludes a design that takes $300 of cashable flex away when a child gains $300 of ICHRA funding. Setting both amounts in advance or capping total employer cost does not resolve the salary-reduction concern. A separately funded $200 flex credit can remain available on both tiers under its own terms.
+3. **Keep reimbursement activity separate.** Never calculate flex from a declined family increment, the difference between a family maximum and the employee’s tier, or an unspent HRA balance. For a $500 ICHRA with $300 reimbursed, the remaining $200 follows the HRA terms.
+4. **Check employee participation for the period.** For CommonCare allowance and cash eligibility, an employee who makes no election for an offered ICHRA counts as opted out, even while enrollment is open. No explicit waiver is required. If the employee participates, declining dependent coverage or having a zero premium does not trigger fallback. Recheck participation when elections change. Apply the separately adopted fallback benefit’s evidence requirements, cash limits and qualified-benefit conditions independently.
+
+This is a plan-design check. A passing calculation for one election cannot establish how the other tiers work. Keep the compared schedules with the review. See the [CHOICE examples](../../plan-structures/choice-ichra/human-readable.md#adding-a-dependent-without-giving-up-flex), [26 CFR §54.9802-4(c)(3)](https://www.law.cornell.edu/cfr/text/26/54.9802-4#c_3), [IRS Notice 2002-45, Parts II and IV](https://www.irs.gov/pub/irs-drop/n-02-45.pdf) and [Revenue Ruling 2005-24](https://www.irs.gov/pub/irs-drop/rr-05-24.pdf).
+
 ### Design examples
 
 | Objective | Structure and decision |
